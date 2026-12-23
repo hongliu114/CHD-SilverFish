@@ -44,8 +44,9 @@ report/*.pdf
 /SilverFish_Slides.html
 /SilverFish_Research_Report.html
 
-# Large compiled public release artifacts (upload to GitHub Releases instead)
-release_public/
+# Large compiled public release artifacts (keep only the sanitized PDF report)
+release_public/*
+!release_public/SilverFish_Report_public.pdf
 
 # Exploratory early figures (README uses outputs/figures_report/)
 outputs/figures/
