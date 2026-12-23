@@ -1,0 +1,72 @@
+{
+  "python": "3.11.9",
+  "os": "Windows-10-10.0.26300-SP0",
+  "torch": "2.6.0+cu124",
+  "cuda_available": true,
+  "cuda_version": "12.4",
+  "gpu_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "vram_gb": 8.0,
+  "gpu_smoke_test_val": 0.971086,
+  "packages": {
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "python-chess": "1.11.2",
+    "datasets": "5.2.0",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2",
+    "scipy": "1.17.1"
+  },
+  "hf_dataset": "Lichess/chess-position-evaluations",
+  "hf_columns": [
+    "fen",
+    "line",
+    "depth",
+    "knodes",
+    "cp",
+    "mate"
+  ],
+  "hf_samples": [
+    {
+      "fen": "7r/1p3k2/p1bPR3/5p2/2B2P1p/8/PP4P1/3K4 b - -",
+      "line": "f7g7 e6e2 h8d8 e2d2 b7b5 c4b3 g7f6 d1e1 a6a5 a2a3",
+      "depth": 46,
+      "knodes": 4189972,
+      "cp": 69,
+      "mate": null
+    },
+    {
+      "fen": "7r/1p3k2/p1bPR3/5p2/2B2P1p/8/PP4P1/3K4 b - -",
+      "line": "h8d8 d1e1 a6a5 a2a3 c6d7 e6e7 f7f6 e1f2 b7b5 c4b3",
+      "depth": 46,
+      "knodes": 4189972,
+      "cp": 163,
+      "mate": null
+    },
+    {
+      "fen": "7r/1p3k2/p1bPR3/5p2/2B2P1p/8/PP4P1/3K4 b - -",
+      "line": "h8a8 d1e1 a6a5 e6h6 f7g7 h6h4 a8d8 c4d3 c6g2 d3f5",
+      "depth": 46,
+      "knodes": 4189972,
+      "cp": 229,
+      "mate": null
+    },
+    {
+      "fen": "7r/1p3k2/p1bPR3/5p2/2B2P1p/8/PP4P1/3K4 b - -",
+      "line": "h8f8 d1e1 b7b5 c4b3 a6a5 e6h6 f7g7 h6h4 f8e8 e1f2",
+      "depth": 46,
+      "knodes": 4189972,
+      "cp": 231,
+      "mate": null
+    },
+    {
+      "fen": "7r/1p3k2/p1bPR3/5p2/2B2P1p/8/PP4P1/3K4 b - -",
+      "line": "h8b8 d1e1 a6a5 e6h6 f7g7 h6h4 b8d8 c4d3 c6g2 d3f5",
+      "depth": 46,
+      "knodes": 4189972,
+      "cp": 237,
+      "mate": null
+    }
+  ]
+}

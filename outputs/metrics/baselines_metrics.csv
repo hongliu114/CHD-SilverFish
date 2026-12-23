@@ -1,0 +1,5 @@
+﻿model,display_name,category,feature_desc,train_time_s,cpu_ms_per_pos,mae_tanh,rmse_tanh,r2_tanh,spearman_rho,mae_cp_clipped,rmse_cp_clipped,sign_acc_100cp,sign_acc_100cp_non_mate,best_alpha,best_iteration
+PST_PeSTO,传统启发式 (PeSTO PST),传统启发式,子力+中残局PST查表,0.0,0.0472,0.27006,0.41859,0.18139,0.47755,158.09,265.52,0.77739,0.73847,,
+Ridge_1152,"Ridge 回归 (1152维, α=1.0)",线性模型,1152维棋盘编码（同DL）,10.71,0.0068,0.24649,0.35565,0.40905,0.53255,139.52,233.89,0.81806,0.78401,1.0,
+LightGBM_1152,LightGBM 公平组 (1152维),树模型,1152维棋盘编码（同DL）,117.89,0.6582,0.19585,0.29664,0.58889,0.69787,114.92,205.4,0.90916,0.8945,,1500.0
+LightGBM_Craft,LightGBM 增强组 (1152+43维),树模型+特征工程,1152维编码+43维手工棋类特征,84.53,0.3825,0.16714,0.26269,0.67761,0.73738,102.62,182.81,0.92354,0.90926,,1500.0

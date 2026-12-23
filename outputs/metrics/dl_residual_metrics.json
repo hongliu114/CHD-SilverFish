@@ -1,0 +1,88 @@
+[
+  {
+    "model": "NNUE_MLP_Residual",
+    "model_type": "residual_eval",
+    "backbone_type": "nnue_mlp",
+    "display_name": "NNUE-MLP 残差蒸馏版 (PeSTO+LeakyReLU)",
+    "category": "神经-符号残差蒸馏",
+    "feature_desc": "PeSTO物理先验 + 原始棋盘残差修正",
+    "params": 1462273,
+    "best_epoch": 29,
+    "epochs_run": 30,
+    "best_val_rmse": 0.26416,
+    "train_time_s": 82.15,
+    "lr": 0.002,
+    "weight_decay": 0.0005,
+    "res_l2_weight": 0.0005,
+    "alpha": 2.5,
+    "model_config": {
+      "backbone_type": "nnue_mlp",
+      "backbone_config": {
+        "hidden_dims": [
+          1024,
+          256,
+          64
+        ],
+        "activation": "leaky_relu",
+        "dropout": 0.1,
+        "use_layernorm": true
+      },
+      "alpha": 2.5,
+      "tanh_scale": 400.0
+    },
+    "cpu_ms_per_pos": 0.4473,
+    "cpu_pos_per_sec": 2235.4,
+    "gpu_ms_per_pos": 0.00102,
+    "gpu_pos_per_sec": 978198.8,
+    "mae_tanh": 0.15674,
+    "rmse_tanh": 0.25988,
+    "r2_tanh": 0.68447,
+    "spearman_rho": 0.74793,
+    "mae_cp_clipped": 96.67,
+    "rmse_cp_clipped": 173.29,
+    "sign_acc_100cp": 0.92724,
+    "sign_acc_100cp_non_mate": 0.91472
+  },
+  {
+    "model": "ResNet_CNN_Residual",
+    "model_type": "residual_eval",
+    "backbone_type": "resnet_cnn",
+    "display_name": "ResNet-CNN 残差蒸馏版 (PeSTO+8块SE)",
+    "category": "神经-符号残差蒸馏",
+    "feature_desc": "PeSTO物理先验 + 原始棋盘残差修正",
+    "params": 676881,
+    "best_epoch": 27,
+    "epochs_run": 30,
+    "best_val_rmse": 0.26988,
+    "train_time_s": 437.5,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "res_l2_weight": 0.0005,
+    "alpha": 2.5,
+    "model_config": {
+      "backbone_type": "resnet_cnn",
+      "backbone_config": {
+        "channels": 64,
+        "num_blocks": 8,
+        "use_se": true,
+        "head_channels": 8,
+        "head_hidden": 128,
+        "dropout": 0.05
+      },
+      "alpha": 2.5,
+      "tanh_scale": 400.0
+    },
+    "cpu_ms_per_pos": 3.2728,
+    "cpu_pos_per_sec": 305.6,
+    "gpu_ms_per_pos": 0.01111,
+    "gpu_pos_per_sec": 90039.7,
+    "mae_tanh": 0.16039,
+    "rmse_tanh": 0.26677,
+    "r2_tanh": 0.66751,
+    "spearman_rho": 0.74941,
+    "mae_cp_clipped": 100.01,
+    "rmse_cp_clipped": 176.7,
+    "sign_acc_100cp": 0.92652,
+    "sign_acc_100cp_non_mate": 0.91437
+  }
+]

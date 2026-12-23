@@ -1,0 +1,360 @@
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "1"]
+[White "ResNet-CNN (调优版)"]
+[Black "NNUE-MLP (调优版)"]
+[Result "1/2-1/2"]
+[Opening "意大利开局 (Italian)"]
+[Termination "threefold_repetition"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. d3 d5 5. exd5 Bb4+ 6. c3 Qxd5 7. Bxd5 e4 8. dxe4 Nf6 9. Bxc6+ bxc6 10. Ne5 Bb7 11. Qd8+ Rxd8 12. a4 Nxe4 13. cxb4 Rd3 14. Nc3 Rxc3 15. bxc3 O-O 16. h4 a5 17. Bh6 gxh6 18. f4 Ba6 19. g3 Nxg3 20. b5 Re8 21. bxa6 Nxh1 22. a7 Ng3 23. a8=Q Rxa8 24. O-O-O Ne2+ 25. Kb1 Rb8+ 26. Ka1 Re8 27. Rd8 Rxd8 28. c4 Rd1+ 29. Ka2 Nc3+ 30. Ka3 Ra1+ 31. Kb2 Ra2+ 32. Kxc3 c5 33. Kb3 Rd2 34. Ka3 f5 35. h5 Kh8 36. Nf7+ Kg7 37. Ne5 Re2 38. Nf3 Kh8 39. Ne5 Kg7 40. Nf3 Kh8 41. Ne5 1/2-1/2
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "2"]
+[White "NNUE-MLP (调优版)"]
+[Black "ResNet-CNN (调优版)"]
+[Result "1/2-1/2"]
+[Opening "意大利开局 (Italian)"]
+[Termination "threefold_repetition"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. d4 exd4 5. Nc3 Nf6 6. Nxd4 Nxe4 7. Qh5 Qg5 8. Qxf7+ Kd8 9. Bxg5+ Nxg5 10. Nxc6+ bxc6 11. Qxg7 Re8+ 12. Ne4 Rxe4+ 13. Be2 Bxf2+ 14. Kxf2 Nh3+ 15. gxh3 Rf4+ 16. Ke1 d6 17. Qg5+ Kd7 18. Qxf4 Ba6 19. Bg4+ Ke7 20. Qe3+ Kf6 21. Qh6+ Ke7 22. Qe3+ Kf6 23. Qh6+ Ke7 1/2-1/2
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "3"]
+[White "ResNet-CNN (调优版)"]
+[Black "NNUE-MLP (调优版)"]
+[Result "1/2-1/2"]
+[Opening "西班牙开局 (Ruy Lopez)"]
+[Termination "threefold_repetition"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Nc3 axb5 5. d4 exd4 6. Nxd4 Ra3 7. Ndxb5 Nf6 8. Qxd7+ Kxd7 9. e5 Bb4 10. h3 Nxe5 11. b3 Nf3+ 12. gxf3 Re8+ 13. Kd1 Bxc3 14. Bxa3 Kc6+ 15. Bd6 cxd6 16. a4 Bxa1 17. Rg1 Qa5 18. Rh1 Kc5 19. b4+ Kxb4 20. Re1 Kc4 21. Na3+ Kd4 22. Nb5+ Kc4 23. Na3+ Kd4 24. Nb5+ 1/2-1/2
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "4"]
+[White "NNUE-MLP (调优版)"]
+[Black "ResNet-CNN (调优版)"]
+[Result "1-0"]
+[Opening "西班牙开局 (Ruy Lopez)"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Bxc6 dxc6 5. Nc3 f6 6. Na4 Bb4 7. Nxe5 Bd6 8. Qh5+ g6 9. Nxg6 Nh6 10. Nxh8+ Ke7 11. Qxh6 Qxh8 12. Rb1 Be6 13. b4 a5 14. f4 Bxf4 15. Qxf4 c5 16. Qh6 Kf7 17. Qh5+ Kg8 18. Qh6 Rf8 19. h3 Qg7 20. Qxg7+ Kxg7 21. bxa5 Rh8 22. Rb5 Kg6 23. g3 Bg4 24. hxg4 Kf7 25. Kf1 b6 26. axb6 cxb6 27. Rb1 Ke7 28. Ba3 Kf7 29. c4 Kg7 30. Re1 h6 31. Kg1 h5 32. Kf1 h4 33. gxh4 Rh5 34. Kg1 Kg6 35. d3 b5 36. gxh5+ Kg7 37. h6+ Kg6 38. h5+ Kh7 39. Rb1 Kg8 40. h7+ Kg7 41. Kf1 bxc4 42. h8=B+ Kf7 43. Rg1 cxd3 44. Rb2 c4 45. Ke1 c3 46. h6 Ke6 47. Kf1 Ke5 48. Be7 Kf4 49. h7 f5 50. Ba3 c2 51. Bd6+ Kf3 52. Rg3+ Kxe4 53. Nc3# 1-0
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "5"]
+[White "ResNet-CNN (调优版)"]
+[Black "NNUE-MLP (调优版)"]
+[Result "1/2-1/2"]
+[Opening "西西里防御 (Sicilian)"]
+[Termination "threefold_repetition"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Qxd4 Nf6 5. Bb5+ Nc6 6. Qd3 Be6 7. Nd4 d5 8. Bxc6+ bxc6 9. Nxe6 fxe6 10. Qb5 cxb5 11. c3 Nxe4 12. a4 Rc8 13. Rf1 Qa5 14. f3 Ng3 15. Rf2 Qxa4 16. h4 Qxa1 17. f4 Qxb1 18. Rc2 Rc4 19. Kd2 Nf1+ 20. Kd3 Qxc2+ 21. Kxc2 d4 22. Kd3 dxc3 23. b3 c2 24. bxc4 bxc4+ 25. Ke2 Ng3+ 26. Kd2 Nf1+ 27. Ke2 Ng3+ 28. Kd2 Nf1+ 1/2-1/2
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "6"]
+[White "NNUE-MLP (调优版)"]
+[Black "ResNet-CNN (调优版)"]
+[Result "1-0"]
+[Opening "西西里防御 (Sicilian)"]
+[Termination "checkmate"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Bb5+ Nbd7 6. Ne6 Qa5+ 7. Nc3 Qxc3+ 8. bxc3 a6 9. Nc7+ Kd8 10. Ne6+ fxe6 11. Bxd7 Nxd7 12. Rb1 e5 13. g3 b5 14. Rb4 Nc5 15. h3 a5 16. Rxb5 Nd3+ 17. cxd3 e6 18. f4 Be7 19. Bd2 Rf8 20. fxe5 Ke8 21. exd6 h6 22. d4 Ba6 23. dxe7 Kxe7 24. Bxh6 e5 25. Rxe5+ Kd6 26. Re8 Raxe8 27. Kd2 Rf2+ 28. Ke3 Be2 29. Kxf2 Bxd1 30. Ke3 Kc6 31. d5+ Kc5 32. Rxd1 gxh6 33. d6 Rf8 34. d7 Ra8 35. d8=Q Rb8 36. Qd5+ Kb6 37. Qd7 Ka6 38. Rh1 h5 39. c4 h4 40. Qc7 a4 41. Qc6+ Ka5 42. Rg1 Kb4 43. a3+ Kxa3 44. g4 Kb4 45. Rh1 Rh8 46. Qb7+ Kc5 47. Qc7+ Kb4 48. Qe7+ Kxc4 49. Qc7+ Kb4 50. Qe7+ Kc3 51. Qa3+ Kc4 52. Rc1+ Kb5 53. Qb2+ Ka5 54. Qd2+ Ka6 55. Rg1 a3 56. e5 a2 57. Qd6+ Ka5 58. Qd2+ Ka4 59. Qd4+ Kb3 60. Kd3 Ra8 61. Qb6+ Ka3 62. Qb7 Ra7 63. Qxa7+ Kb2 64. Qa4 a1=Q 65. Qc2+ Ka3 66. Rxa1+ Kb4 67. Qc4# 1-0
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "7"]
+[White "ResNet-CNN (调优版)"]
+[Black "NNUE-MLP (调优版)"]
+[Result "1/2-1/2"]
+[Opening "法兰西防御 (French)"]
+[Termination "threefold_repetition"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Nf6 4. exd5 exd5 5. Bd3 c5 6. Qe2+ Be6 7. Be3 cxd4 8. Bxd4 Nc6 9. Nf3 Nxd4 10. Nxd4 Bb4 11. O-O Rg8 12. Ncb5 g5 13. Nf5 d4 14. Bc4 a6 15. Nc7+ Qxc7 16. Bd5 Nxd5 17. f3 O-O-O 18. Qxe6+ fxe6 19. Rad1 exf5 20. a3 Qxc2 21. f4 Nxf4 22. Rxf4 gxf4 23. g3 Rxg3+ 24. hxg3 Kb8 25. Rf1 b5 26. Ra1 Rh8 27. a4 fxg3 28. Ra3 Qc1+ 29. Kg2 Qd2+ 30. Kxg3 Rg8+ 31. Kf3 Rg3+ 32. Kxg3 Bd6+ 33. Kf3 Qd1+ 34. Kg2 Qe2+ 35. Kg1 Qe1+ 36. Kg2 Qe2+ 37. Kg1 Qe1+ 38. Kg2 1/2-1/2
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "8"]
+[White "NNUE-MLP (调优版)"]
+[Black "ResNet-CNN (调优版)"]
+[Result "1/2-1/2"]
+[Opening "法兰西防御 (French)"]
+[Termination "threefold_repetition"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Nf6 4. Bb5+ c6 5. exd5 exd5 6. Qe2+ Be6 7. Qxe6+ fxe6 8. Nf3 Ke7 9. Rg1 h6 10. Bxh6 gxh6 11. Nxd5+ exd5 12. Ne5 a5 13. Bd3 a4 14. g4 Nbd7 15. Nxd7 Kxd7 16. Bf5+ Ke7 17. Be6 Qa5+ 18. c3 Kxe6 19. Rg3 Bd6 20. g5 Kf7 21. Re3 hxg5 22. a3 Qd8 23. f3 c5 24. dxc5 g4 25. cxd6 Qxd6 26. fxg4 Ne4 27. Rxe4 Rae8 28. Rxe8 Rxe8+ 29. Kf1 Kg7 30. g5 Kg6 31. h3 Kf5 32. Rc1 b5 33. Kg2 Re2+ 34. Kg1 Re8 35. Rf1+ Kxg5 36. Rc1 Qd8 37. h4+ Kf5 38. h5 Rg8+ 39. Kf1 Re8 40. Kg1 Rg8+ 41. Kf1 Re8 1/2-1/2
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "9"]
+[White "ResNet-CNN (调优版)"]
+[Black "NNUE-MLP (调优版)"]
+[Result "0-1"]
+[Opening "卡罗-康防御 (Caro-Kann)"]
+[Termination "checkmate"]
+
+1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Nf6 5. Be2 Nxe4 6. Nf3 Nxf2 7. c4 Bg4 8. Qd2 Nd7 9. O-O Rc8 10. d5 cxd5 11. cxd5 Nh1 12. Ng5 Bxe2 13. Nxf7 Bxf1 14. a4 Qa5 15. Qg5 Bxg2 16. h4 Rxc1+ 17. Rxc1 Bxd5 18. Rc8+ Kxf7 19. Qf5+ Nf6 20. h5 Qe1+ 21. Qf1 Qg3+ 22. Qg2 Qxg2# 0-1
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "10"]
+[White "NNUE-MLP (调优版)"]
+[Black "ResNet-CNN (调优版)"]
+[Result "1/2-1/2"]
+[Opening "卡罗-康防御 (Caro-Kann)"]
+[Termination "threefold_repetition"]
+
+1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Bf5 5. Nd6+ exd6 6. Qe2+ Be7 7. Nf3 Kf8 8. Ne5 Nh6 9. Bd2 b5 10. h4 b4 11. Rc1 Kg8 12. Rh3 dxe5 13. Qxe5 Bxh3 14. gxh3 Bf8 15. h5 Nd7 16. Bf4 Nxe5 17. dxe5 Ng4 18. hxg4 Rc8 19. Bh3 Rc7 20. f3 a5 21. h6 Be7 22. g5 b3 23. axb3 Bc5 24. e6 Bb4+ 25. Ke2 Qd5 26. Ke3 Bc5+ 27. Ke2 Re7 28. Rd1 Rxe6+ 29. Bxe6 Qxd1+ 30. Kxd1 gxh6 31. gxh6 Bd4 32. Bd5 cxd5 33. Kc1 Bc5 34. Bb8 Be7 35. f4 d4 36. Kb1 Bd8 37. Ba7 a4 38. bxa4 d3 39. c4 Bh4 40. c5 d2 41. Kc2 d1=Q+ 42. Kxd1 Bg3 43. Ke2 Bh2 44. b3 Bxf4 45. Kf1 Bxh6 46. Bb8 Kg7 47. Bg3 Kg6 48. Ke2 Re8+ 49. Kf2 f5 50. Bh2 Be3+ 51. Ke2 Bh6+ 52. Kf2 Be3+ 53. Ke2 Bh6+ 1/2-1/2
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "11"]
+[White "ResNet-CNN (调优版)"]
+[Black "NNUE-MLP (调优版)"]
+[Result "0-1"]
+[Opening "后翼弃兵拒受 (QGD)"]
+[Termination "checkmate"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. cxd5 exd5 5. Bg5 Ne4 6. e3 Qxg5 7. Qa4+ Nd7 8. Qxd7+ Kxd7 9. Rd1 Bd6 10. Nxe4 dxe4 11. Bb5+ Qxb5 12. Ne2 Qb4+ 13. Nc3 Re8 14. a3 Qxb2 15. h3 Qxc3+ 16. Rd2 b5 17. a4 f5 18. g3 a5 19. axb5 Ra7 20. b6 cxb6 21. d5 b5 22. f4 Qxe3+ 23. Re2 Qc1+ 24. Kf2 Bc5+ 25. Kg2 Qxh1+ 26. Kxh1 Kd6 27. Rc2 e3 28. Rxc5 Kxc5 29. Kh2 Ree7 30. d6 Kxd6 31. Kh1 g5 32. fxg5 Rf7 33. g6 Bb7+ 34. Kg1 Bg2 35. gxf7 Bxh3 36. f8=Q+ Kd7 37. Kh2 Ra6 38. Kxh3 e2 39. Kh4 e1=Q 40. Kg5 Qxg3+ 41. Kxf5 Qf3+ 42. Kg5 Rg6+ 43. Kh4 Qg4# 0-1
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "12"]
+[White "NNUE-MLP (调优版)"]
+[Black "ResNet-CNN (调优版)"]
+[Result "1/2-1/2"]
+[Opening "后翼弃兵拒受 (QGD)"]
+[Termination "threefold_repetition"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Qa4+ c6 5. Nf3 b5 6. cxd5 exd5 7. Nxb5 Bb4+ 8. Qxb4 Nbd7 9. Nd6+ Kf8 10. e4 a5 11. Rg1 h6 12. Bb5 axb4 13. Nxf7 dxe4 14. Nxd8 Ra4 15. Kd1 Nb8 16. Bxa4 Ke7 17. Re1 Rxd8 18. Kd2 g5 19. Rxe4+ Kd6 20. Ng1 Kd5 21. Re3 c5 22. b3 Nc6 23. Rb1 Na5 24. dxc5 Nc4+ 25. bxc4+ Kxc4+ 26. Bd7 Rxd7+ 27. Ke1 Ba6 28. Rxb4+ Kxb4 29. Ba3+ Kc4 30. Rc3+ Kxc3 31. f3 Rd3 32. Kf2 Ng4+ 33. fxg4 Kd4 34. Nf3+ Kd5 35. Bb4 Kc6 36. Ke2 Rc3+ 37. Ke1 Rc1+ 38. Kd2 Rf1 39. Ne5+ Kc7 40. Kc2 Rf2+ 41. Kb1 Rf1+ 42. Kc2 Rf2+ 43. Kb1 Rf1+ 1/2-1/2
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "13"]
+[White "ResNet-CNN (调优版)"]
+[Black "NNUE-MLP (调优版)"]
+[Result "1-0"]
+[Opening "斯拉夫防御 (Slav)"]
+[Termination "checkmate"]
+
+1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 dxc4 5. Bd2 Nd5 6. e4 Ne3 7. Bxc4 Nxg2+ 8. Kf1 Qxd4 9. Bxf7+ Kxf7 10. e5 Bg4 11. Ng5+ Kg8 12. Qb3+ Qc4+ 13. Qxc4+ e6 14. Qxg4 Ne3+ 15. Bxe3 Be7 16. Nxh7 Nd7 17. Bf4 Kxh7 18. Ne4 Kg8 19. Re1 Nxe5 20. Bxe5 Kf8 21. Bxg7+ Kg8 22. Bf6+ Kf8 23. Ng5 Rxh2 24. Bg7+ Kg8 25. Qxe6+ Kxg7 26. Qf7+ Kh6 27. Rxh2+ Kxg5 28. Rh5+ Kg4 29. Qf5# 1-0
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "14"]
+[White "NNUE-MLP (调优版)"]
+[Black "ResNet-CNN (调优版)"]
+[Result "1/2-1/2"]
+[Opening "斯拉夫防御 (Slav)"]
+[Termination "threefold_repetition"]
+
+1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. cxd5 cxd5 5. Nc3 Nc6 6. Nxd5 Nxd5 7. Rg1 Be6 8. e4 Qa5+ 9. b4 Qxb4+ 10. Ke2 Ne5 11. exd5 Nc6 12. Ba3 Qxa3 13. Rc1 Qxf3+ 14. gxf3 Nxd4+ 15. Qxd4 g5 16. Qa4+ Bd7 17. Qxd7+ Kxd7 18. Bh3+ Kd8 19. Rc8+ Rxc8 20. Rd1 Bg7 21. Bxc8 g4 22. fxg4 Re8 23. g5 Kxc8 24. Rc1+ Kb8 25. Rd1 Be5 26. g6 Bd6 27. gxf7 Rh8 28. Rd2 Ka8 29. f3 Kb8 30. Kd1 Ka8 31. Ke2 Kb8 32. Kd1 Ka8 1/2-1/2
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "15"]
+[White "ResNet-CNN (调优版)"]
+[Black "NNUE-MLP (调优版)"]
+[Result "1-0"]
+[Opening "古印度防御 (King's Indian)"]
+[Termination "checkmate"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. Bd2 Nc6 5. Nf3 Rb8 6. e3 Nxd4 7. Nxd4 Ne4 8. Rc1 Nxf2 9. Qb3 O-O 10. Kxf2 Qe8 11. Be1 e5 12. Ndb5 d5 13. Nxc7 d4 14. e4 dxc3 15. Rxc3 Qe7 16. a3 Qh4+ 17. g3 Qh5 18. Nd5 Kh8 19. Ke3 Bf5 20. Bf2 Bh6+ 21. Kd3 Qf3+ 22. Be3 Bxe4+ 23. Kd2 Bxd5 24. Bxh6 Qf2+ 25. Kd1 Bxh1 26. g4 Qxf1+ 27. Kc2 Qf2+ 28. Bd2 Rg8 29. Rd3 e4 30. Rc3 Rbd8 31. Rg3 Rxd2+ 32. Kb1 Rd1+ 33. Qxd1 Qxb2+ 34. Kxb2 Re8 35. Qd6 h6 36. Ka2 a5 37. Qb6 f5 38. gxf5 Re7 39. fxg6 Kg7 40. Qb2+ Kg8 41. Qb6 h5 42. g7 Re5 43. Qd8+ Re8 44. Qxe8+ Kh7 45. Qh8# 1-0
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "16"]
+[White "NNUE-MLP (调优版)"]
+[Black "ResNet-CNN (调优版)"]
+[Result "1/2-1/2"]
+[Opening "古印度防御 (King's Indian)"]
+[Termination "threefold_repetition"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 Nxe4 5. Nf3 d5 6. cxd5 Bf5 7. Bb5+ Kf8 8. Bh6 c6 9. Bxg7+ Kg8 10. Rf1 h6 11. Bxh6 Rxh6 12. Qa4 cxd5 13. Nxd5 Nc3 14. Nxe7+ Qxe7+ 15. Ne5 Nxa4 16. g4 Qb4+ 17. Kd1 Nxb2+ 18. Ke2 Qxb5+ 19. Nd3 Bxd3+ 20. Ke3 Qa4 21. g5 Rh4 22. Rac1 Kh8 23. Rc8+ Kg7 24. Kd2 Bxf1 25. Rc3 Nc4+ 26. Ke1 Nc6 27. d5 Re8+ 28. Kxf1 Ree4 29. Kg2 Reg4+ 30. Rg3 Ne7 31. Rxg4 Rxg4+ 32. Kh3 Rxg5 33. a3 Nxa3 34. f4 Nc8 35. fxg5 Nb6 36. Kg2 a5 37. d6 Qh4 38. d7 Qe4+ 39. Kf2 Qf5+ 40. Kg2 Qe4+ 41. Kf2 Qf5+ 42. Kg2 1/2-1/2
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "17"]
+[White "ResNet-CNN (调优版)"]
+[Black "NNUE-MLP (调优版)"]
+[Result "1/2-1/2"]
+[Opening "尼姆佐-印度防御 (Nimzo)"]
+[Termination "threefold_repetition"]
+
+1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. e3 c5 5. Nf3 Nc6 6. dxc5 O-O 7. Bd2 Ng4 8. e4 Nd4 9. Nxd4 Qh4 10. Qxg4 Qxg4 11. Ncb5 Qxe4+ 12. Kd1 Bxc5 13. Bc3 Rd8 14. Ne2 f5 15. Rg1 Rb8 16. f4 Bxg1 17. Nxg1 b6 18. Kc1 Qe3+ 19. Kb1 Qe4+ 20. Kc1 Qe3+ 21. Kb1 Qe4+ 1/2-1/2
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "18"]
+[White "NNUE-MLP (调优版)"]
+[Black "ResNet-CNN (调优版)"]
+[Result "0-1"]
+[Opening "尼姆佐-印度防御 (Nimzo)"]
+[Termination "checkmate"]
+
+1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. Nf3 O-O 5. Kd2 Bxc3+ 6. bxc3 Kh8 7. h3 Ne4+ 8. Kc2 c5 9. dxc5 f6 10. Bh6 d6 11. cxd6 Qb6 12. Bxg7+ Kxg7 13. Rg1 Na6 14. Ng5 Nb4+ 15. cxb4 Bd7 16. Nf7 Kxf7 17. e3 Ba4+ 18. Kb2 Qxb4+ 19. Qb3 Bxb3 20. axb3 Nxf2 21. Rxa7 Rxa7 22. Kc2 Ra2+ 23. Kb1 Qxb3+ 24. Kc1 Qc2# 0-1
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "19"]
+[White "ResNet-CNN (调优版)"]
+[Black "NNUE-MLP (调优版)"]
+[Result "0-1"]
+[Opening "英国式开局 (English)"]
+[Termination "checkmate"]
+
+1. c4 e5 2. Nc3 Nf6 3. Nf3 Nc6 4. Nxe5 Nd4 5. e3 Rb8 6. Nxf7 Bb4 7. Nxh8 Kf8 8. Be2 b5 9. Nd5 Nxd5 10. Ng6+ hxg6 11. cxd5 d6 12. a4 Qh4 13. g3 Nf3+ 14. Bxf3 Qh6 15. Bg2 c6 16. dxc6 a5 17. c7 Rb6 18. Qc2 bxa4 19. Qxa4 Bb7 20. c8=Q+ Bxc8 21. Qe8+ Kxe8 22. Bc6+ Rxc6 23. h4 Bb7 24. b3 Rc5 25. Ba3 Bxh1 26. e4 Qxd2+ 27. Kf1 Qd3+ 28. Kg1 Bxa3 29. f3 Bxf3 30. Kf2 Rc2+ 31. Kg1 Bc5# 0-1
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "20"]
+[White "NNUE-MLP (调优版)"]
+[Black "ResNet-CNN (调优版)"]
+[Result "1/2-1/2"]
+[Opening "英国式开局 (English)"]
+[Termination "threefold_repetition"]
+
+1. c4 e5 2. Nc3 Nf6 3. Nf3 Nc6 4. d4 e4 5. Nxe4 Nxe4 6. e3 Bb4+ 7. Bd2 Nxd2 8. c5 Nxf3+ 9. Ke2 O-O 10. gxf3 Qh4 11. d5 b6 12. e4 b5 13. f4 Ne7 14. Bg2 Nf5 15. exf5 Ba6 16. Rf1 Rae8+ 17. Kf3 Qh5+ 18. Kg3 Qxd1 19. Raxd1 Bxc5 20. Bh3 Bxf2+ 21. Kxf2 Kh8 22. Kf3 b4 23. Bg4 Bxf1 24. Rxf1 d6 25. b3 h6 26. Bh3 Rg8 27. Kg3 Re3+ 28. Rf3 Rxf3+ 29. Kxf3 Re8 30. Kg3 Re3+ 31. Kf2 Rxh3 32. Kf1 Rd3 33. h3 h5 34. Kg1 Kh7 35. h4 Kh8 36. Kh1 a6 37. a4 Rxb3 38. a5 Rd3 39. f6 Rh3+ 40. Kg2 Rd3 41. f5 Rd4 42. fxg7+ Kxg7 43. f6+ Kxf6 44. Kf1 b3 45. Kf2 Rg4 46. Kf1 Rd4 47. Kf2 Rg4 48. Kf1 1/2-1/2
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "21"]
+[White "ResNet-CNN (调优版)"]
+[Black "NNUE-MLP (调优版)"]
+[Result "1-0"]
+[Opening "苏格兰开局 (Scotch)"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Qh4 5. Nb5 d5 6. Qh5 dxe4 7. Qxh4 e3 8. Nxc7+ Kd7 9. Bb5 exf2+ 10. Qxf2 Bb4+ 11. Kd1 Nh6 12. Nxa8 f6 13. Bxh6 gxh6 14. Nd2 a5 15. Qd4+ Ke7 16. Bxc6 bxc6 17. h4 a4 18. Nb6 Bf5 19. Re1+ Kf7 20. Re7+ Kxe7 21. g4 Bxg4+ 22. Kc1 Bxd2+ 23. Qxd2 Ra8 24. h5 a3 25. bxa3 Kf7 26. Qd6 Kg8 27. Nxa8 Bf5 28. Qxf6 Bxc2 29. Kxc2 c5 30. Rg1# 1-0
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "22"]
+[White "NNUE-MLP (调优版)"]
+[Black "ResNet-CNN (调优版)"]
+[Result "0-1"]
+[Opening "苏格兰开局 (Scotch)"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nc3 Nf6 5. Nxd4 Nxe4 6. Bh6 Bb4 7. Qh5 Qf6 8. Nxc6 bxc6 9. Bb5 Qxf2+ 10. Kd1 Kd8 11. Nxe4 Qd4+ 12. Ke2 Qxe4+ 13. Kd1 cxb5 14. Rf1 Qd4+ 15. Kc1 gxh6 16. Qxf7 Rg8 17. Qxg8+ Ke7 18. Rf7+ Kd6 19. Rf6+ Qxf6 20. Qg3+ Kc6 21. Rb1 Qf1+ 22. Qe1 Qxe1# 0-1
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "23"]
+[White "ResNet-CNN (调优版)"]
+[Black "NNUE-MLP (调优版)"]
+[Result "1/2-1/2"]
+[Opening "斯堪的纳维亚防御 (Scand)"]
+[Termination "threefold_repetition"]
+
+1. e4 d5 2. exd5 Qxd5 3. Nc3 Qa5 4. Bb5+ Nc6 5. Bxc6+ bxc6 6. Qe2 Nf6 7. a4 e5 8. Qf3 Bb4 9. Nge2 O-O 10. O-O Rb8 11. Ng3 Bg4 12. Qxf6 gxf6 13. Nce4 Rfc8 14. Nxf6+ Kg7 15. Ngh5+ Bxh5 16. Nxh5+ Kg8 17. Nf6+ Kg7 18. Nh5+ Kg8 19. Nf6+ Kg7 1/2-1/2
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "24"]
+[White "NNUE-MLP (调优版)"]
+[Black "ResNet-CNN (调优版)"]
+[Result "1/2-1/2"]
+[Opening "斯堪的纳维亚防御 (Scand)"]
+[Termination "threefold_repetition"]
+
+1. e4 d5 2. exd5 Qxd5 3. Nc3 Qa5 4. d4 Na6 5. Bb5+ c6 6. Nf3 Nf6 7. Rg1 cxb5 8. b4 h6 9. bxa5 Nd5 10. Nxd5 Bf5 11. Qe2 e6 12. Qxb5+ Kd8 13. Ke2 Bd6 14. Bxh6 exd5 15. Qxa6 Re8+ 16. Ne5 bxa6 17. Raf1 Bxc2 18. h4 gxh6 19. h5 Bf5 20. g4 Be4 21. Nxf7+ Ke7 22. Nxd6 Kxd6 23. Re1 Bg6+ 24. Kd2 Rxe1 25. Rxe1 Rb8 26. hxg6 Rb2+ 27. Kc3 Rxf2 28. Re8 Rf3+ 29. Kb4 Rf6 30. Rd8+ Ke7 31. g5 hxg5 32. Rb8 g4 33. Rb7+ Kf8 34. Rf7+ Rxf7 35. gxf7 g3 36. a3 g2 37. a4 g1=Q 38. Kc5 Qg2 39. Kc6 Qe4 40. Kc7 Kxf7 41. Kb7 Kg6 42. Kxa7 Kh6 43. Ka8 Qe7 44. Kb8 Kg6 45. Ka8 Kh7 46. Kb8 Kg6 47. Ka8 Kh7 48. Kb8 1/2-1/2
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "25"]
+[White "ResNet-CNN (调优版)"]
+[Black "NNUE-MLP (调优版)"]
+[Result "0-1"]
+[Opening "皮尔茨防御 (Pirc)"]
+[Termination "checkmate"]
+
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Bb5+ Nc6 5. Bxc6+ bxc6 6. a4 Nxe4 7. Nge2 Nxf2 8. Ng3 d5 9. Kxf2 Rb8 10. Re1 Rxb2 11. Nb5 cxb5 12. Kg1 Bg4 13. Rxe7+ Bxe7 14. Qe1 Rxc2 15. Qe5 Rxg2+ 16. Kxg2 f6 17. Qxc7 Qxc7 18. Bh6 Qc3 19. h3 Bf3+ 20. Kf2 Qxd4+ 21. Kf1 Qd3+ 22. Kg1 Bc5+ 23. Kh2 Rg8 24. axb5 Qc2+ 25. Ne2 g5 26. b6 Qxe2+ 27. Kg3 Bd6# 0-1
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "26"]
+[White "NNUE-MLP (调优版)"]
+[Black "ResNet-CNN (调优版)"]
+[Result "1/2-1/2"]
+[Opening "皮尔茨防御 (Pirc)"]
+[Termination "threefold_repetition"]
+
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Bb5+ c6 5. d5 cxb5 6. Nxb5 Bg7 7. Nxd6+ Qxd6 8. Nf3 Be6 9. dxe6 Qxd1+ 10. Kxd1 Nc6 11. exf7+ Kd8 12. f8=Q+ Rxf8 13. Rg1 Nd5 14. Rb1 Nd4 15. Nxd4 Rxf2 16. Ne6+ Kc8 17. Ng5 Nc3+ 18. bxc3 h6 19. Ba3 Bf6 20. Rxb7 Kxb7 21. Re1 Kc6 22. e5 Rd8+ 23. Kc1 Bxg5+ 24. Kb2 Rdd2 25. Rf1 Rxc2+ 26. Kb3 Rxf1 27. Kxc2 Rf2+ 28. Kd1 Rxg2 29. e6 Be3 30. Bxe7 Rxh2 31. a3 Rg2 32. Ke1 Bb6 33. Kd1 Be3 34. Ke1 Bb6 35. Kd1 1/2-1/2
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "27"]
+[White "ResNet-CNN (调优版)"]
+[Black "NNUE-MLP (调优版)"]
+[Result "0-1"]
+[Opening "维也纳开局 (Vienna)"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nc3 Nf6 3. Nf3 Nc6 4. Nxe5 Nd4 5. h3 c5 6. Be2 Nxe4 7. Nf3 Nxf2 8. O-O d5 9. Nxd5 Qxd5 10. c4 Nxf3+ 11. Kxf2 Qd4+ 12. Kxf3 Be7 13. Rf2 Qh4 14. g3 Qxh3 15. Rh2 Bg4+ 16. Kf4 Qxh2 17. Bxg4 Rd8 18. Qh1 g5+ 19. Ke5 Qxg3+ 20. Kf5 Qf4# 0-1
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "28"]
+[White "NNUE-MLP (调优版)"]
+[Black "ResNet-CNN (调优版)"]
+[Result "0-1"]
+[Opening "维也纳开局 (Vienna)"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nc3 Nf6 3. Nf3 Nc6 4. d4 exd4 5. Nxd4 Nxe4 6. Bh6 Bb4 7. Qh5 Qf6 8. Nxc6 bxc6 9. Bb5 Qxf2+ 10. Kd1 Kd8 11. Nxe4 Qd4+ 12. Ke2 Qxe4+ 13. Kd1 cxb5 14. Rf1 Qd4+ 15. Kc1 gxh6 16. Qxf7 Rg8 17. Qxg8+ Ke7 18. Rf7+ Kd6 19. Rf6+ Qxf6 20. Qg3+ Kc6 21. Rb1 Qf1+ 22. Qe1 Qxe1# 0-1
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "29"]
+[White "ResNet-CNN (调优版)"]
+[Black "NNUE-MLP (调优版)"]
+[Result "0-1"]
+[Opening "伦敦体系 (London)"]
+[Termination "checkmate"]
+
+1. d4 d5 2. Bf4 Nf6 3. e3 c5 4. Bb5+ Nc6 5. Bxc6+ bxc6 6. dxc5 Qa5+ 7. Nd2 Ne4 8. c4 Nxc5 9. Nf3 Nd3+ 10. Ke2 g5 11. Rg1 Nxb2 12. Qc1 Na4 13. g4 Bxg4 14. Rxg4 Nc3+ 15. Kf1 Ne2 16. Rg3 Nxc1 17. Nxg5 Qxd2 18. cxd5 cxd5 19. a4 Qd1+ 20. Kg2 e5 21. Bxe5 Bg7 22. Bd4 Bxd4 23. e4 O-O 24. Nf3+ Kh8 25. Rg8+ Rxg8+ 26. Ng5 Rxg5+ 27. Kh3 Qh5# 0-1
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "30"]
+[White "NNUE-MLP (调优版)"]
+[Black "ResNet-CNN (调优版)"]
+[Result "1/2-1/2"]
+[Opening "伦敦体系 (London)"]
+[Termination "threefold_repetition"]
+
+1. d4 d5 2. Bf4 Nf6 3. e3 c5 4. Bb5+ Nc6 5. Bxc6+ bxc6 6. Bd6 exd6 7. Nf3 Bg4 8. Nbd2 Bxf3 9. Qxf3 Qd7 10. Nc4 dxc4 11. e4 c3 12. bxc3 h6 13. g4 g6 14. Qxf6 Qb7 15. e5 dxe5 16. O-O cxd4 17. Qxh8 g5 18. Qxe5+ Be7 19. Qh8+ Bf8 20. Rae1+ Qe7 21. Rxe7+ Kxe7 22. Re1+ Kd6 23. Qe5+ Kd7 24. Qxd4+ Bd6 25. Qxd6+ Kxd6 26. Rd1+ Ke6 27. Re1+ Kf6 28. Kf1 Rb8 29. c4 Rb2 30. Re4 Rxa2 31. c5 Rxc2 32. f3 Kg6 33. Ke1 Kh7 34. Kf1 Rb2 35. Ke1 Rc2 36. Kf1 Rb2 37. Ke1 1/2-1/2
+

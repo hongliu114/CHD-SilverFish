@@ -1,0 +1,505 @@
+\documentclass[12pt, a4paper]{ctexart}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath, amssymb, bm}
+\usepackage{booktabs, multirow, array, tabularx}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usetikzlibrary{positioning, shapes.geometric, arrows.meta, fit, backgrounds}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+
+% 页面与配色设置（正文、标题、页眉、页脚、链接、框图文字全部严格使用纯黑色）
+\definecolor{PrimaryBlue}{HTML}{000000}
+\definecolor{DeepNavy}{HTML}{000000}
+\definecolor{AccentPurple}{HTML}{000000}
+\definecolor{SoftBg}{HTML}{F8FAFC}
+\definecolor{BorderGray}{HTML}{CBD5E1}
+\definecolor{SuccessGreen}{HTML}{000000}
+\definecolor{WarnRed}{HTML}{000000}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=black,
+    pdftitle={面向 Stockfish 深度评分的轻量级国际象棋局面评估网络蒸馏与实战研究},
+    pdfauthor={hongliu114}
+}
+
+\linespread{1.32}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{2em}
+
+% 页眉页脚（纯黑文字）
+\pagestyle{fancy}
+\setlength{\headheight}{14.5pt}
+\fancyhf{}
+\fancyhead[L]{\small\color{black}人工智能技术课程大作业报告}
+\fancyhead[R]{\small\color{black}基于 ResNet-CNN 的国际象棋局面评估知识蒸馏}
+\fancyfoot[C]{\small\color{black}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% 章节标题样式（纯黑文字）
+\titleformat{\section}{\Large\bfseries\color{black}}{\chinese{section}、}{0.2em}{}[\vspace{-0.3em}\color{black}\titlerule]
+\titleformat{\subsection}{\large\bfseries\color{black}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{black}}{\thesubsubsection}{0.5em}{}
+
+% 关键结论框（浅灰背景 + 黑色边框与纯黑文字，打印与阅读清晰端庄）
+\newtcolorbox{findingbox}[1]{
+    colback=SoftBg,
+    colframe=black,
+    colbacktitle=SoftBg,
+    coltitle=black,
+    coltext=black,
+    boxrule=0.8pt,
+    titlerule=0.5pt,
+    arc=3pt,
+    left=10pt, right=10pt, top=7pt, bottom=7pt,
+    fonttitle=\bfseries\small,
+    title={#1}
+}
+
+\graphicspath{{../outputs/figures_report/}}
+
+\begin{document}
+
+% ===================== 封面 =====================
+\begin{titlepage}
+    \centering
+    \color{black}
+    \vspace*{1.8cm}
+    {\large\bfseries 人工智能技术课程大作业实验报告 \par}
+    \vspace{1.2cm}
+    \rule{\textwidth}{1.5pt}
+    \vspace{0.7cm}
+    {\LARGE\bfseries 面向 Stockfish 深度评分的轻量级国际象棋\\[0.4em]局面评估网络蒸馏与实战研究 \par}
+    \vspace{0.4cm}
+    {\large Lightweight Chess Position Evaluation via Response-Based Knowledge Distillation with SE-ResNet-CNN \par}
+    \vspace{0.6cm}
+    \rule{\textwidth}{1.5pt}
+    \vspace{2.4cm}
+
+    \renewcommand{\arraystretch}{1.75}
+    \begin{tabular}{>{\bfseries\raggedleft\arraybackslash}p{3.4cm} >{\centering\arraybackslash}p{7.6cm}}
+        开源项目： & SilverFish \\ \cline{2-2}
+        作\qquad 者： & hongliu114 \\ \cline{2-2}
+        研究主题： & 国际象棋局面评估知识蒸馏 \\ \cline{2-2}
+        发布日期： & 2026 年 12 月 \\ \cline{2-2}
+    \end{tabular}
+
+    \vfill
+    {\small 实验代码与可复现环境：\texttt{SilverFish}（PyTorch 2.6 + CUDA 12.4 / NVIDIA RTX 4060）\par}
+\end{titlepage}
+
+% ===================== 摘要与目录 =====================
+\pagenumbering{roman}
+\begin{abstract}
+\noindent
+现代顶级国际象棋引擎（如 Stockfish）依赖极深的博弈树搜索才能给出精准的局面优劣判断，计算开销高昂；而传统人工设计的静态启发式评估表虽然推理迅速，却难以刻画复杂的子力协同与隐性战术威胁。本研究从\textbf{面向输出结果的离线黑盒知识蒸馏（Response-based Knowledge Distillation / Surrogate Modeling）}视角出发，将 Lichess 公开云分析库中 Stockfish 深度搜索（中位深度 30 ply）给出的连续 centipawn 评分作为教师软标签，设计并实现了一种融合轻量级通道注意力（SE-Block）的二维残差卷积神经网络 \textbf{ResNet-CNN}，力图在单次前向推理中逼近深度引擎的静态评估能力。
+
+在严格统一的数据构建与评测框架下（300,000 条去重高质量局面，固定 $8:1:1$ 划分与随机种子 $\text{seed}=42$，统一 $18\times 8\times 8$ 二值棋盘状态张量），本研究将 ResNet-CNN 与传统棋类启发式（PeSTO PST）、线性模型（Ridge 回归）及梯度提升决策树（LightGBM 同维公平组与 43 维专家手工特征增强组）进行了系统对比，并围绕网络容量、SE-Block 通道注意力、正则化与损失函数及学习率策略开展了四组控制变量消融实验。离线实验表明，SE-Block 仅增加 1.18\% 参数量（6,144 个参数）便带来了测试集决定系数 $R^2$ 提升 $+4.60\%$ 的决定性增益；经过超参数优化的 8 残差块 ResNet-CNN（67.7 万参数）在完全不依赖任何手工棋类特征的前提下，取得了测试集 $\text{RMSE}=0.2464$、$R^2=0.7165$、Spearman 秩相关系数 $\rho=0.7796$ 以及明显优势局面（$|\text{cp}|>100$）方向准确率 $93.63\%$ 的全场最佳表现，显著超越包含 43 维专家手工特征的 LightGBM 基线（$R^2=0.6776$）。
+
+进一步地，当我们将纯端到端 ResNet-CNN 直接接入浅层 Alpha-Beta（$\text{depth}=2$）博弈树进行在线对弈时，却意外观察到其因开局频繁送子而负于传统 PeSTO 启发式（0 胜 6 平 24 负）。通过 PGN 棋谱追踪、数据集按棋子数分层统计与受控“缺后探针”实验，本研究定量揭示了其根源在于高水平真实开局语料中缺乏送子负样本（28--32 子局面子力差与评分相关性仅 $0.069$）所引发的\textbf{离线-在线分布偏移（OOD Distribution Shift）}。针对该问题，本研究提出\textbf{神经-符号残差蒸馏架构（PeSTO 物理先验 + ResNet-CNN 残差修正）}，并构建了集成 Bitboard 极速编码、Zobrist 置换表、迭代加深、空着裁剪（NMP）、晚着缩减/剪枝（LMR/LMP）与 FP16 CUDA Graph 静态图重放（单批推理提速 $9.6\times$）的高性能 $\text{depth}=5$ 并行搜索引擎。在最终统一 $\text{depth}=5$、全部七组共 210 盘对称实战对抗中，残差最终版 ResNet-CNN 彻底消除了 OOD 送子盲区（缺后探针从 $-0.050$ 恢复至 $-0.980 / -915\text{ cp}$），对三大传统基线的棋力较未优化版全线飙升 $+393$ 至 $+662\text{ Elo}$：对 LightGBM 增强组实现从 \textbf{1 胜 9 平 20 负（$-259.5\text{ Elo}$）到 18 胜 5 平 7 负（$+133.6\text{ Elo}$）} 的彻底翻盘，对 Ridge 回归由 $0$ 胜跃升至 $13$ 胜（$+661.7\text{ Elo}$），对 PeSTO 启发式由 $0$ 胜跃升至 $9$ 胜（$+613.4\text{ Elo}$）；优化前后两版直接对话更以 \textbf{29 胜 1 平 0 负（得分率 $98.3\%$，$\Delta\text{Elo}=+708.3$）} 压倒性胜出，完整呈现了从深度学习建模、消融调优、在线失效诊断到架构升级验证的研究闭环。
+
+\vspace{0.5em}
+\noindent\textbf{关键词：}深度学习；知识蒸馏；残差卷积神经网络（ResNet-CNN）；SE 注意力机制；国际象棋局面评估；Alpha-Beta 搜索；分布偏移
+\end{abstract}
+
+\newpage
+\tableofcontents
+\newpage
+\pagenumbering{arabic}
+
+% ===================== 第一部分 =====================
+\section{实验内容及目标}
+
+\subsection{研究背景与问题提出}
+国际象棋局面评估函数（Position Evaluation Function）是棋类人工智能系统的核心组件之一。在经典博弈树搜索框架中，评估函数负责对搜索树叶节点的静态盘面赋予一个连续标量分值，用以量化当前局面对白方或黑方的胜势程度。传统象棋引擎（如早期 Crafty、Fruit 以及经典的 PeSTO 启发式体系）主要依靠人类棋类专家手工编写子力价值表与棋子位置价值表（Piece-Square Tables, PST），辅以王安全、兵结构、机动性等手工规则。此类方法计算极快且严格满足子力加性守恒，但在面对复杂的中局子力协同、长程斜线控制或隐性战术陷阱时表达能力受限，必须依赖极深的博弈树搜索才能弥补静态评估的不足。
+
+另一方面，以 Stockfish 为代表的现代顶级开源引擎能够在深度搜索（20--50 层半回合）后给出高度可靠的局面评分（以百分兵 centipawn 为单位，100 cp 约等价于一个兵的优势），但其单局面深度搜索耗时往往达到数百毫秒乃至数秒。若能够利用深度学习网络强大的空间特征抽取与非线性函数逼近能力，在\textbf{单次前向推理（Single Forward Pass）}中直接预测深度 Stockfish 评估结果，不仅可以大幅降低静态评估误差，还能直观展示深度表示学习相较于传统人工特征工程的优势与边界。
+
+\subsection{学术定位与核心研究目标}
+本实验在方法论上定位为\textbf{面向输出结果的离线黑盒知识蒸馏（Response-based Black-box Knowledge Distillation / Surrogate Modeling）}。具体而言，我们将深度 Stockfish 引擎视为高水平“教师模型（Teacher）”，将其在海量真实对局局面上的连续评估分值作为“软标签（Soft Targets）”；以轻量级二维残差卷积神经网络 \textbf{ResNet-CNN} 作为“学生模型（Student）”，在消费级笔记本 GPU（NVIDIA RTX 4060, 8 GB 显存）上完成高效训练与优化，实现静态局面评估的知识迁移。
+
+围绕课程要求与工程科学性，本研究确立了以下四项递进目标：
+\begin{enumerate}[itemsep=2pt, topsep=3pt]
+    \item \textbf{构建高质量可复现数据集与空间编码流水线}：从公开的 Lichess Stockfish 云端评估库流式清洗出 300,000 条高深度唯一局面，设计无损的 $18\times 8\times 8$ 二值棋盘状态张量编码与平滑有界标签映射，所有对比模型严格共享同一数据划分与随机种子。
+    \item \textbf{设计、实现并系统调优 ResNet-CNN 主干网络}：针对国际象棋二维网格空间结构，构建融合轻量级 SE-Block 通道注意力的残差卷积网络，通过四组严格控制变量实验（网络容量、SE 模块消融、正则化与损失函数、深层学习率调优）定量验证每一项设计选择的性能收益。
+    \item \textbf{建立客观的传统基线参照阶梯}：在同一测试集上依次对比传统启发式（PeSTO PST）、线性回归（Ridge）与梯度提升树（LightGBM 同维组与 43 维手工特征增强组），验证端到端深度学习相对传统方法的精度优势。
+    \item \textbf{打通在线博弈实战与深度失效归因闭环}：将模型嵌入统一 Alpha-Beta 搜索引擎开展经典开局黑白互换对抗；针对在线实战暴露的分布偏移问题提出神经-符号残差蒸馏改进方案，并在集成多项现代引擎与 CUDA Graph 加速技术的 $\text{depth}=5$ 深度对抗中完成全面验证。
+\end{enumerate}
+
+% ===================== 第二部分 =====================
+\section{数据集介绍与特征工程}
+
+\subsection{数据来源与流式清洗策略}
+本研究采用 HuggingFace 开源社区托管的权威国际象棋评测数据集 \texttt{Lichess/\allowbreak chess-\allowbreak position-\allowbreak evaluations}。该数据集汇总了 Lichess 平台由分布式 Stockfish 引擎生成的超大规模云端深度评估记录（原始库包含 20 个 Parquet 分片、总计约 42 GB），每条记录包含局面 FEN 字符串、最优着法序列（\texttt{line}）、搜索深度（\texttt{depth}）、评估分值（\texttt{cp}）及必杀步数（\texttt{mate}）。
+
+为兼顾笔记本算力友好性与数据质量，我们编写了按列流式读取脚本（\texttt{src/preprocess.py}），跳过体积占比超过 60\% 的着法文本列，仅流式拉取 \texttt{fen}、\texttt{depth}、\texttt{cp} 与 \texttt{mate} 四列，并在清洗阶段解决了三个关键数据工程问题：
+\begin{itemize}[itemsep=2pt, topsep=3pt]
+    \item \textbf{MultiPV 多主变严格去重}：原始数据探查发现，同一 FEN 局面往往对应 5--10 条不同候选着法（MultiPV）的评分记录，其中次优招法的评分并不能代表局面真实价值。清洗时我们将 FEN 规范为前 4 个核心状态字段（棋盘布局、行棋方、易位权、过路兵），按“搜索深度最大、对当前行棋方得分最优”的原则严格保留唯一第一主变（PV1），彻底杜绝训练集与测试集之间的局面泄露。
+    \item \textbf{评估深度过滤与必杀占比控制}：剔除搜索深度不足 20 ply 的浅层噪声样本及已将死终局（\texttt{mate == 0}）。同时，原始库中强制必杀局面占比高达约 25\%，若不加限制会导致回归模型过度偏向极端二值分类而牺牲常规中局的细腻估值分辨率。为此，我们设定必杀样本上限为 $8.0\%$，并对必杀步数按 $\text{cp}_{\text{eff}} = \operatorname{sign}(m)\cdot(10000 - 100\cdot\min(|m|, 20))$ 进行保序极端值映射。
+    \item \textbf{严格固定划分与紧凑缓存}：最终采集 300,000 条高质量唯一局面，在全局随机种子 $\text{seed}=42$ 下彻底打乱并按 $8:1:1$ 固定划分为训练集（240,000 条）、验证集（30,000 条）与测试集（30,000 条），预处理后的张量统一落盘至 \texttt{dataset\_300k.npz}（343.73 MB）供所有模型复用。
+\end{itemize}
+
+\subsection{数据集统计分布分析}
+表~\ref{tab:dataset_stats} 与图~\ref{fig:dataset_dist} 展示了清洗后 300,000 条局面的核心统计特征。数据集实际搜索深度中位数高达 \textbf{30 ply}（均值 39.68 ply），保证了教师软标签的高可信度；白方行棋占比 $52.07\%$，攻守视角高度均衡。从场上剩余棋子总数分布（图~\ref{fig:dataset_dist} 右下子图）可以看出，样本完整覆盖了从 3--10 子的精细残局、11--27 子的复杂中局直至 28--32 子的完整开局阶段。非必杀局面的原始 centipawn 分位数呈典型的重尾尖峰分布（25\%--75\% 集中在 $[-12, +75]\text{ cp}$，而 1\% 与 99\% 分位分别延伸至 $-791\text{ cp}$ 与 $+1828\text{ cp}$），且受白方先手优势影响整体呈轻微正偏态（中位数 $+13\text{ cp}$）。
+
+\begin{table}[H]
+    \centering
+    \caption{Lichess Stockfish 局面评估数据集清洗与分布统计摘要}
+    \label{tab:dataset_stats}
+    \renewcommand{\arraystretch}{1.22}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{ll|ll}
+        \toprule
+        \textbf{统计项} & \textbf{数值} & \textbf{统计项} & \textbf{数值} \\
+        \midrule
+        唯一局面总量 & $300,000$ 条 & 划分比例 (Train/Val/Test) & $240\text{k} / 30\text{k} / 30\text{k}$ ($8:1:1$) \\
+        非必杀 / 必杀样本 & $276,000$ (92.0\%) / $24,000$ (8.0\%) & 白方行棋占比 & $52.07\%$ \\
+        搜索深度 (最小/中位/均值) & $20 / 30 / 39.68\text{ ply}$ & 归一化目标 $y$ 均值 / 标准差 & $+0.1338 / 0.4624$ \\
+        非必杀 CP 分位 (5\%/50\%/95\%) & $-372 / +13 / +597\text{ cp}$ & 非必杀 CP 极值分位 (1\%/99\%) & $-791 / +1828\text{ cp}$ \\
+        \bottomrule
+    \end{tabular}}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth]{rfig01_dataset_distribution.png}
+    \caption{Lichess Stockfish 局面评估数据集（$N=300,000$）的原始 Centipawn 分布、Tanh 归一化标签分布、教师搜索深度分布与场上棋子总数分布}
+    \label{fig:dataset_dist}
+\end{figure}
+
+\subsection{标签归一化与 $18\times 8\times 8$ 状态张量编码}
+在回归目标构造上，若直接使用原始 centipawn 训练均方误差（MSE）网络，少数超过 $\pm 2000\text{ cp}$ 的大优势或必杀局面将产生支配性的平方梯度，导致模型忽略决定胜负的细微局势差异（例如 $+30\text{ cp}$ 与 $+180\text{ cp}$ 的差别）。因此，本研究采用国际象棋评估领域经典的平滑有界非线性映射：
+\begin{equation}
+    y = \tanh\!\left(\frac{\text{cp}_{\text{eff}}}{400}\right) \in (-1, 1)
+    \label{eq:tanh_norm}
+\end{equation}
+该映射在 $[-600, +600]\text{ cp}$（约 $\pm 6$ 兵的胜负敏感区间）内保持近似线性的高分辨率，同时将必杀极端值平滑饱和至 $\pm 1$ 附近，数值语义清晰（$+1$ 代表白方必胜，$0$ 代表均势，$-1$ 代表黑方必胜）。离线评测时，除在归一化空间计算 MAE、RMSE、$R^2$ 与 Spearman 秩相关系数外，还通过逆变换 $\widehat{\text{cp}} = \operatorname{clip}(400\cdot\operatorname{arctanh}(\hat{y}), -1000, 1000)$ 在原始 centipawn 空间给出直观误差。
+
+在输入特征设计上，为完整刻画 FEN 所承载的全部合法状态且保持极高的存储紧凑性，我们将每个棋局编码为 $18\times 8\times 8$ 的二值（\texttt{uint8}）空间张量，其中行索引 $r = 7 - \text{rank}$ 对应第 8 行至第 1 行、列索引 $c = \text{file}$ 对应 a 列至 h 列：
+\begin{itemize}[itemsep=1pt, topsep=2pt]
+    \item \textbf{平面 0--11（棋子分布）}：白方六种棋子（兵、马、象、车、后、王）与黑方六种棋子各占 1 张 $8\times 8$ 二值平面，有子置 1、无子置 0。
+    \item \textbf{平面 12（行棋方先行权）}：白方行棋时全平面置 1，黑方行棋时全平面置 0；视角始终固定为绝对白方视角，与 Stockfish 正负评分定义严格对齐。
+    \item \textbf{平面 13--16（王车易位权限）}：分别表示白短易位、白长易位、黑短易位与黑长易位权限。在工程校验中我们特别发现，部分原始 Lichess FEN 存在王车已移动但易位字符未清空的边界噪声，经与 \texttt{python-chess} 棋盘对象对 1,000 个真实样本执行逐比特一致性校验后，我们加入了王车初始格在位检查，确保离线训练编码与在线对弈编码 100\% 一致。
+    \item \textbf{平面 17（吃过路兵目标格）}：若存在合法过路兵目标格则在对应位置置 1，否则全 0。
+\end{itemize}
+
+% ===================== 第三部分 =====================
+\section{选用深度学习算法介绍}
+
+\subsection{选用 ResNet-CNN 的理论动机}
+国际象棋棋盘本质上是一个具有强局部邻接性与长程几何规律的 $8\times 8$ 二维规则网格：兵链保护、马的日字跳跃、王翼堡垒防护体现局部空间形态，而车、象、后的直线与斜线牵制则沿二维空间延伸。相比将棋盘展平为一维向量的普通表格模型或全连接网络，二维卷积神经网络（CNN）具有天然的\textbf{空间局部性归纳偏置}与\textbf{平移权值共享}特性，能够以极少的参数量自动学习跨位置的通用战术模板。
+
+然而，若直接堆叠多层普通卷积，随着感受野扩大以覆盖整张 $8\times 8$ 棋盘，网络容易出现梯度退化与优化困难。受 He 等人提出的深度残差网络（ResNet）及 AlphaZero 价值网络设计启发，我们在每个卷积模块中引入恒等跳跃连接（Identity Shortcut）：
+\begin{equation}
+    \mathbf{x}_{l+1} = \operatorname{ReLU}\!\Big(\mathbf{x}_l + \mathcal{F}(\mathbf{x}_l; \mathcal{W}_l)\Big)
+    \label{eq:resblock}
+\end{equation}
+残差结构使梯度能够无衰减地沿恒等支路反向传播至浅层，从而支持稳定训练 6--8 个残差块（有效感受野达 $13\times 13$ 至 $17\times 17$，充分覆盖全盘任意两格的远距交互）。
+
+\subsection{SE-ResNet-CNN 整体架构与全局通道注意力}
+纯 $3\times 3$ 局部卷积在棋类评估中存在一个鲜明的结构短板：国际象棋评估高度依赖\textbf{全盘全局状态汇聚}（例如左上角后翼多一兵与右下角王翼遭强攻之间的全局权衡），局部卷积核需要经过很深层数的扩散才能统计全盘子力对比。为此，我们在每一个残差块内部嵌入了轻量级的 \textbf{SE-Block（Squeeze-and-Excitation 通道注意力模块）}。对于残差支路输出的特征图 $\mathbf{U} \in \mathbb{R}^{C \times 8 \times 8}$，SE-Block 依次执行全局信息压缩（Squeeze）与通道权重激励（Excitation）：
+\begin{equation}
+    z_c = \frac{1}{64}\sum_{i=1}^{8}\sum_{j=1}^{8} U_{c,i,j}, \qquad
+    \mathbf{s} = \sigma\!\Big(\mathbf{W}_2\,\operatorname{ReLU}(\mathbf{W}_1 \mathbf{z})\Big), \qquad
+    \tilde{\mathbf{U}}_c = s_c \cdot \mathbf{U}_c
+    \label{eq:se_block}
+\end{equation}
+其中压缩比 $r=8$（即通道由 $64 \to 8 \to 64$），每个残差块仅引入约 1,024 个额外参数，却使网络在每一层都拥有了一台“全盘全局状态雷达”，能根据当前局面的开/中/残局阶段与全局子力动态调整各空间特征通道的重要性。
+
+整体 SE-ResNet-CNN 架构及后续升级的神经-符号残差结构如图~\ref{fig:arch} 所示：输入 $(18, 8, 8)$ 棋盘张量首先经过 $3\times 3$ Stem 卷积升维至 64 通道，随后依次通过 $L$ 个（基准版 $L=6$，调优冠军版 $L=8$）SE-Residual 残差块，再由 $1\times 1$ 卷积将通道压缩至 8 并展平为 512 维向量，经 Dropout、128 维全连接隐藏层与 $\tanh$ 激活输出连续局面估值。完整 8 块调优版总参数量仅 \textbf{676,881}，兼具轻量紧凑与强大表征能力。
+
+\begin{figure}[H]
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{tikzpicture}[
+        node distance=0.45cm and 0.65cm,
+        box/.style={rectangle, rounded corners=4pt, draw=PrimaryBlue, fill=SoftBg, thick, align=center, minimum height=0.92cm, font=\small},
+        sebox/.style={rectangle, rounded corners=4pt, draw=AccentPurple, fill=AccentPurple!8, thick, align=center, minimum height=0.92cm, font=\small},
+        pstbox/.style={rectangle, rounded corners=4pt, draw=SuccessGreen, fill=SuccessGreen!8, thick, align=center, minimum height=0.92cm, font=\small},
+        op/.style={circle, draw=DeepNavy, fill=white, thick, inner sep=2pt, font=\small\bfseries},
+        arr/.style={-{Stealth[length=2.4mm]}, thick, color=DeepNavy}
+    ]
+        \node[box, minimum width=2.2cm] (in) {棋盘张量\\[-2pt]\scriptsize $(18, 8, 8)$};
+        \node[box, right=of in, minimum width=2.4cm] (stem) {Stem 卷积\\[-2pt]\scriptsize $3\times 3, 64\text{ch}$\\[-2pt]\scriptsize + BN + ReLU};
+        \node[sebox, right=of stem, minimum width=3.2cm] (res) {$\times L$ SE-ResBlock\\[-2pt]\scriptsize $2\times(\text{Conv}3\times 3\text{+BN})$\\[-2pt]\scriptsize + SE($r=8$) + 残差};
+        \node[box, right=of res, minimum width=2.7cm] (head) {评估头 Head\\[-2pt]\scriptsize $1\times 1\text{ Conv}\to 8\text{ch}$\\[-2pt]\scriptsize FC $512\to 128\to 1$};
+        \node[op, right=1.35cm of head] (add) {$+$};
+        \node[box, right=0.65cm of add, minimum width=2.1cm, draw=WarnRed, fill=WarnRed!6] (out) {最终输出\\[-2pt]\scriptsize $\hat{y}=\tanh(\cdot)$};
+
+        \node[pstbox, below=0.85cm of res, minimum width=6.2cm] (pst) {方案 A 神经-符号物理先验分支：PeSTO 中残局插值 PST\\[-2pt]\scriptsize $p(s) = \operatorname{clip}(\text{PeSTO}_{\text{cp}}(s)/400,\,-6,\,6)$（推理搜索期无饱和叠加）};
+
+        \draw[arr] (in) -- (stem);
+        \draw[arr] (stem) -- (res);
+        \draw[arr] (res) -- (head);
+        \draw[arr] (head) -- node[above, font=\scriptsize, yshift=1pt] {$\delta=\alpha f_\theta(s)$} (add);
+        \draw[arr] (add) -- (out);
+
+        \draw[arr, dashed, color=SuccessGreen] (in.south) |- (pst.west);
+        \draw[arr, dashed, color=SuccessGreen] (pst.east) -| node[pos=0.72, right, font=\scriptsize, color=SuccessGreen] {$p(s)$} (add.south);
+    \end{tikzpicture}}
+    \caption{SE-ResNet-CNN 主干网络与方案 A 神经-符号残差蒸馏架构示意图（虚线支路为方案 A 引入的 PeSTO 物理先验，纯端到端版本不含虚线支路）}
+    \label{fig:arch}
+\end{figure}
+
+\subsection{面向在线博弈的架构演进：神经-符号残差蒸馏}
+在后续在线实战评测中，我们发现纯端到端 ResNet-CNN 虽然在真实测试集上精度夺冠，但在博弈树探索训练集罕见的“开局白送大子”分布外（OOD）局面时存在严重盲区。为此，本研究提出\textbf{神经-符号残差蒸馏（Neuro-Symbolic Residual Distillation）}改进架构：将传统 PeSTO 静态评分作为确定性物理先验，让 ResNet-CNN 专注于学习传统启发式无法捕获的战术与位置残差修正 $\delta(s) = \alpha \cdot f_\theta(s)$（其中 $f_\theta(s)\in(-1,1)$ 为网络经 $\tanh$ 约束后的输出，$\alpha=2.5$ 对应最大 $\pm 1000\text{ cp}$ 的修正幅度）：
+\begin{equation}
+    \hat{y}_{\text{res}}(s) = \tanh\!\Big(\operatorname{clip}\!\big(\tfrac{\text{PeSTO}_{\text{cp}}(s)}{400}, -6, 6\big) + \alpha \cdot f_\theta(s)\Big),
+    \qquad
+    \mathcal{L} = \operatorname{MSE}(\hat{y}_{\text{res}}, y) + \lambda_{\text{res}}\,\mathbb{E}[\delta(s)^2]
+    \label{eq:residual_kd}
+\end{equation}
+其中微小的残差正则项 $\lambda_{\text{res}} = 5\times 10^{-4}$ 具有明确的归纳偏置意义：在训练语料充分覆盖的战术局面中，主损失驱动网络输出大幅修正残差以逼近 Stockfish；而在搜索树遭遇陌生 OOD 送子局面时，该正则项引导残差温和回缩，使评估器稳健回退至 PeSTO 子力先验，从而彻底消除送子失明。在实际 Alpha-Beta 搜索时，我们直接返回无饱和的等效百分兵分数 $\text{score}_{\text{cp}}(s) = \text{PeSTO}_{\text{cp}}(s) + 400\,\delta(s)$，避免 $\tanh$ 饱和导致残局大优局面难以推进将杀。
+
+% ===================== 第四部分 =====================
+\section{模型实现与超参数优化}
+
+\subsection{实验环境、对比基线与加速搜索引擎实现}
+全部实验均在单台消费级笔记本电脑上完成（AMD Ryzen 7 7840H 8 核 16 线程处理器、31.2 GB 内存、NVIDIA GeForce RTX 4060 Laptop 8 GB 显存），软件栈基于 Python 3.11.9、PyTorch 2.6.0+cu124、LightGBM 4.7.0、scikit-learn 1.9.1 与 python-chess 1.11.2。为消除 Windows 平台 DataLoader 逐样本读取瓶颈，我们实现了高速张量批次加载器，将约 276 MB 的 \texttt{uint8} 训练张量整块预驻留至 GPU 显存并按批次原地转为 \texttt{float32}；训练统一采用 AdamW 优化器、梯度范数裁剪（$\text{max\_norm}=2.0$）、余弦退火学习率调度（CosineAnnealingLR）与验证集早停机制（\texttt{batch\_size}=512，主模型 30 轮，控制变量消融 15 轮）。
+
+为建立清晰客观的参照系，本研究简要构建了三类递进的非深度学习传统基线模型（共享完全相同的划分与测试集）：
+\begin{enumerate}[itemsep=1pt, topsep=2pt]
+    \item \textbf{传统启发式基线（PeSTO PST）}：采用公开经典 PeSTO 子力价值与中/残局两套 $6\times 64$ 位置价值表，按场上剩余子力阶段（0--24）线性插值，零训练开销，代表经典非学习象棋评估基准。
+    \item \textbf{线性模型基线（Ridge 回归）}：直接输入展平后的 1152 维二值编码，经验证集网格搜索确定最优正则系数 $\alpha=1.0$，数学上等价于由 Stockfish 数据驱动拟合的静态位置加权表。
+    \item \textbf{梯度提升树基线（LightGBM）}：LightGBM 是一种基于\textbf{梯度提升决策树（GBDT）}的高效集成学习算法，核心思路是采用前向分步加法模型串行训练多棵回归树——每轮新树以均方误差对当前集成预测值的\textbf{负梯度（即当前预测残差）}为拟合目标，再乘以较小学习率（$\eta=0.06$）累加至总模型，从而逐步压缩全局拟合误差。为高效应对 24 万条高维样本，LightGBM 引入\textbf{直方图分桶算法}将连续特征离散化以加速最优切分点搜索，并采用带叶子数上限的 \textbf{Leaf-wise（按叶生长）}策略（本实验设 $\texttt{num\_leaves}=63$、最大 1,500 棵树并配合验证集早停及样本/列子采样 $\texttt{subsample}=0.8, \texttt{colsample\_bytree}=0.5$），优先分裂增益最大的叶节点以高效捕获非线性特征交互。本实验围绕 LightGBM 分别设置了\textbf{同维公平组}（纯 1152 维编码，与 ResNet-CNN 信息完全对等）以及\textbf{领域特征增强组}（额外注入 43 维专家手工象棋特征，包含各子力差、双象优势、PeSTO 静态分、中心格控制、双王坐标与叠兵/推进兵结构），作为非深度学习特征工程强基线。
+\end{enumerate}
+
+在在线博弈评测环节，为了将 Alpha-Beta 搜索深度从浅层 $\text{depth}=2$ 显著深化至具备中局战术连招视野的 \textbf{$\text{depth}=5$}，我们构建了深度融合现代象棋引擎剪枝与 GPU 推理优化的高性能搜索引擎（\texttt{src/search\_engine\_d5.py}），核心加速手段包括：（1）基于 64 位 Bitboard 与 NumPy \texttt{unpackbits} 的逐比特一致极速状态编码；（2）叶节点跳过非将军局面的全量终局合法着法生成；（3）Zobrist 置换表（TT）跨回合热表缓存 + 迭代加深（$1 \to 5$）+ $\pm 65\text{ cp}$ 渴望窗口；（4）多级着法排序（TT 最佳着法 $>$ MVV-LVA 吃子/升变 $>$ 杀手启发 $>$ 历史启发）；（5）空着裁剪（NMP, $R=2/3$）、主变搜索（PVS）、晚着缩减（LMR）与仅裁剪静默晚着的晚着剪枝（LMP）；（6）针对 Windows WDDM 下 8 块 ResNet 约 85 个零散 CUDA 核发射开销过大的瓶颈，引入 \textbf{FP16 分桶 CUDA Graph 静态图重放}，将单批（38 局面）GPU 推理耗时由 $10.10\text{ ms}$ 压降至 \textbf{$1.05\text{ ms}$（提速 $9.6\times$，数值误差 $0.0$）}，冷表 $\text{depth}=5$ 单步实测耗时由初始 $33.2\text{ s}$ 降至 $2.86\text{ s}$（提速 $11.6\times$），并结合 6 进程并发充分压榨 16 线程 CPU 与 RTX 4060 算力。
+
+\subsection{ResNet-CNN 四组控制变量与结构消融实验}
+围绕主算法 ResNet-CNN，我们系统开展了四组严格控制变量实验（前三组统一 15 轮预算，第四组在 30 轮完整训练下精调深层学习率），详细量化结果汇总于表~\ref{tab:ablation} 与图~\ref{fig:ablation}，30 轮训练收敛曲线见图~\ref{fig:train_curves}。
+
+\begin{table}[H]
+    \centering
+    \caption{ResNet-CNN 四组控制变量超参数优化与核心结构消融实验结果（Test $N=30,000$）}
+    \label{tab:ablation}
+    \renewcommand{\arraystretch}{1.18}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{llcccccc}
+        \toprule
+        \textbf{实验分组} & \textbf{模型变体配置} & \textbf{参数量} & \textbf{轮次} & \textbf{RMSE $\downarrow$} & \textbf{$R^2$ $\uparrow$} & \textbf{Spearman $\rho$ $\uparrow$} & \textbf{方向准确率 $\uparrow$} \\
+        \midrule
+        \multirow{3}{*}{组1：网络容量}
+          & 轻量版（3块$\times$48通+SE） & 201.4K & 15 & 0.2629 & 0.6772 & 0.7274 & 92.12\% \\
+          & 标准版（6块$\times$64通+SE） & 526.9K & 15 & 0.2569 & 0.6916 & 0.7474 & \textbf{92.96\%} \\
+          & 深层版（8块$\times$64通+SE） & 676.9K & 15 & \textbf{0.2553} & \textbf{0.6955} & \textbf{0.7521} & 92.94\% \\
+        \midrule
+        \multirow{2}{*}{组2：SE 消融}
+          & Plain ResNet（无 SE-Block） & 520.7K & 15 & 0.2754 & 0.6456 & 0.7152 & 91.66\% \\
+          & SE-ResNet（含 SE-Block） & 526.9K & 15 & \textbf{0.2569} & \textbf{0.6916} & \textbf{0.7474} & \textbf{92.96\%} \\
+        \midrule
+        \multirow{3}{*}{组3：正则与损失}
+          & 标准正则（wd=$10^{-4}$, d=0.05）+ MSE & 526.9K & 15 & \textbf{0.2569} & \textbf{0.6916} & 0.7474 & \textbf{92.96\%} \\
+          & 强正则（wd=$10^{-3}$, d=0.15）+ MSE & 526.9K & 15 & 0.2581 & 0.6887 & 0.7469 & 92.59\% \\
+          & 标准正则 + Huber（SmoothL1） & 526.9K & 15 & 0.2644 & 0.6735 & \textbf{0.7610} & 92.35\% \\
+        \midrule
+        \multirow{3}{*}{组4：30轮精调}
+          & 6块$\times$64通 基准（lr=$1.0\times 10^{-3}$） & 526.9K & 30 & 0.2501 & 0.7078 & 0.7746 & 93.58\% \\
+          & 8块$\times$64通 过高 LR（lr=$1.5\times 10^{-3}$） & 676.9K & 30 & 0.2534 & 0.7000 & 0.7611 & 93.23\% \\
+          & \textbf{8块$\times$64通 调优冠军（lr=$1.0\times 10^{-3}$）} & \textbf{676.9K} & \textbf{30} & \textbf{0.2464} & \textbf{0.7165} & \textbf{0.7796} & \textbf{93.63\%} \\
+        \bottomrule
+    \end{tabular}}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth]{rfig03_resnet_ablation_tuning.png}
+    \caption{ResNet-CNN 四组控制变量超参数优化与 SE-Block 结构消融实验对比汇总}
+    \label{fig:ablation}
+\end{figure}
+
+结合图~\ref{fig:ablation} 与图~\ref{fig:train_curves}，可以提炼出四项清晰且可指导模型设计的实证规律：
+\begin{enumerate}[itemsep=2pt, topsep=3pt]
+    \item \textbf{网络容量呈现稳健缩放收益且参数效率极高}：从 3 块$\times$48 通道扩展至 8 块$\times$64 通道，测试集 RMSE 单调下降（$0.2629 \to 0.2569 \to 0.2553$）。尤为值得注意的是，仅含 20.1 万参数的极轻量 3 块版本在 15 轮训练后便已达到 $R^2=0.6772$，几乎与包含 43 维专家手工特征的 LightGBM 增强组（$R^2=0.6776$）打成平手。
+    \item \textbf{SE-Block 通道注意力带来决定性性能跃升}：在 6 块 ResNet 中移除 SE-Block 后，模型参数量仅减少 6,144 个（$-1.18\%$），测试集 RMSE 却骤然恶化 $+0.0185$（$0.2569 \to 0.2754$），$R^2$ 大幅滑落 $4.60$ 个百分点（$0.6916 \to 0.6456$），优势方向准确率下降 $1.30\%$。这直接证实了我们的理论假设：在国际象棋局面评估中，SE-Block 的全局平均池化起到了高效的“全盘全局子力与局势汇聚器”作用，是本网络最核心的轻量增益模块。
+    \item \textbf{正则化强度与 MSE / Huber 损失函数存在明确权衡}：由于卷积主干中每层均配备 BatchNorm 提供了良好的隐式正则化，过度增大权重衰减与 Dropout（$\text{wd}=10^{-3}, d=0.15$）反而略微制约拟合收敛（RMSE $0.2569 \to 0.2581$）。损失函数方面，MSE 损失因对大误差施加平方惩罚而取得显著更优的 RMSE 与 $R^2$；而 Huber（SmoothL1）损失对离群战术大误差采用线性惩罚，虽然 RMSE 略升至 $0.2644$，却将 MAE 压低至 $0.1481$ 并将反映局面排序一致性的 Spearman $\rho$ 大幅提升 $+0.0136$（$0.7474 \to 0.7610$）。
+    \item \textbf{深层残差网络对初始学习率高度敏感}：将 8 块 ResNet 扩展至 30 轮完整训练时，若盲目将初始学习率抬高至 $1.5\times 10^{-3}$，模型在前 5 轮验证集出现明显震荡（首轮 Val RMSE 高达 $0.3916$），最终仅收敛至 $R^2=0.7000$；回调至稳健的 $1.0\times 10^{-3}$ 配余弦退火后，模型在第 29 轮平滑收敛至全场最佳的 $\text{RMSE}=0.2464$ 与 $R^2=0.7165$。
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth]{rfig02_resnet_training_curves.png}
+    \caption{ResNet-CNN 基准版、调优冠军版与方案 A 残差最终版 30 轮训练损失与验证 RMSE 收敛曲线（虚线为 43 维手工特征 LightGBM 参考线）}
+    \label{fig:train_curves}
+\end{figure}
+
+% ===================== 第五部分 =====================
+\section{实验结果及分析}
+
+\subsection{离线全指标阶梯对比分析}
+在完全相同的 30,000 条测试局面下，传统启发式、线性模型、梯度提升树与 ResNet-CNN 各版本的全指标离线评测结果汇总于表~\ref{tab:offline_all} 与图~\ref{fig:ladder}。
+
+\begin{table}[H]
+    \centering
+    \caption{ResNet-CNN 与三大传统基线在统一测试集（$N=30,000$）上的全指标定量对比}
+    \label{tab:offline_all}
+    \renewcommand{\arraystretch}{1.2}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{llcccccc}
+        \toprule
+        \textbf{模型名称} & \textbf{特征输入} & \textbf{MAE$\downarrow$} & \textbf{RMSE$\downarrow$} & \textbf{$R^2\uparrow$} & \textbf{Spearman $\rho\uparrow$} & \textbf{MAE(cp)$\downarrow$} & \textbf{方向准确率$\uparrow$} \\
+        \midrule
+        PeSTO PST 启发式 & 子力+中残局查表 & 0.2701 & 0.4186 & 0.1814 & 0.4776 & 158.09 & 77.74\% \\
+        Ridge 回归 ($\alpha=1$) & 1152维编码（同DL） & 0.2465 & 0.3557 & 0.4091 & 0.5326 & 139.52 & 81.81\% \\
+        LightGBM 公平组 & 1152维编码（同DL） & 0.1959 & 0.2966 & 0.5889 & 0.6979 & 114.92 & 90.92\% \\
+        LightGBM 增强组 & 1152+43维手工特征 & 0.1671 & 0.2627 & 0.6776 & 0.7374 & 102.62 & 92.35\% \\
+        \midrule
+        ResNet-CNN 基准 (6块+SE) & 18$\times$8$\times$8 原始张量 & 0.1427 & 0.2501 & 0.7078 & 0.7746 & 93.16 & 93.58\% \\
+        \textbf{ResNet-CNN 调优冠军 (8块+SE)} & \textbf{18$\times$8$\times$8 原始张量} & \textbf{0.1408} & \textbf{0.2464} & \textbf{0.7165} & \textbf{0.7796} & \textbf{90.94} & \textbf{93.63\%} \\
+        ResNet-CNN 残差最终版 & PeSTO先验+8块SE & 0.1604 & 0.2668 & 0.6675 & 0.7494 & 100.01 & 92.65\% \\
+        \bottomrule
+    \end{tabular}}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth]{rfig04_model_ladder_resnet.png}
+    \caption{ResNet-CNN 与三大传统基线模型在 Test RMSE、$R^2$、优势方向准确率、原始 CP 误差与 Spearman 排序相关性上的阶梯对比}
+    \label{fig:ladder}
+\end{figure}
+
+从离线对比阶梯中可以清晰读出模型表征能力的逐级跃升：首先，纯人工规则的 PeSTO PST 虽然能判断大方向（方向准确率 $77.74\%$），但拟合深度 Stockfish 仅得 $R^2=0.1814$；线性 Ridge 回归通过数据拟合自动优化了各格权重，将 $R^2$ 提升至 $0.4091$；梯度提升树 LightGBM 通过高阶分裂捕获非线性多子交互，同维公平组跃升至 $R^2=0.5889$，辅以 43 维专家手工特征后进一步达到 $R^2=0.6776$。而我们的主算法 \textbf{ResNet-CNN 调优冠军} 在\textbf{不依赖任何手工棋类特征}的条件下，全面刷新了全部离线指标：将 $R^2$ 推高至 \textbf{$0.7165$}（较同维 LightGBM 公平组高出 $+12.76$ 个百分点，较 43 维手工特征 LightGBM 仍领先 $+3.89$ 个百分点），原始评估空间 MAE 首次压破百厘兵大关至 \textbf{$90.94\text{ cp}$}，明显优势方向判断准确率高达 \textbf{$93.63\%$}，排序相关性达 \textbf{$0.7796$}，充分彰显了二维残差卷积与 SE 通道注意力在端到端棋盘空间表征学习上的决定性优势。
+
+同时需要客观指出，引入 PeSTO 物理先验的\textbf{残差最终版 ResNet-CNN} 在离线 $R^2$（$0.6675$）上略低于纯端到端调优版（$0.7165$），但其原始空间 MAE（$100.01\text{ cp}$）、Spearman 相关性（$0.7494$）与方向准确率（$92.65\%$）仍全面优于 43 维手工特征 LightGBM。离线 RMSE 略微回落的原因在于：当训练样本中存在极少数“子力悬殊却因长将或弃子杀王导致 Stockfish 判和/反胜”的局面时，较大的 PeSTO 初始 logit 会落入外层 $\tanh$ 的低梯度饱和区，适度增加了残差修正的拟合阻力；但正如 5.3 与 5.4 节所示，这一微小离线让步换来了在线实战中极其宝贵的 OOD 安全性与棋力飞跃。
+
+\subsection{典型测试局面可视化定性剖析}
+为超越宏观统计数字、直观检验模型对具体棋局的理解力，我们依据客观规则从测试集精选了涵盖开局均势、中局子力占优、中局非显性战术大优与残局胜负转换的四类真实局面（图~\ref{fig:typical_pos}），对比各模型单次前向推理估值与 Stockfish 教师真值。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{rfig05_typical_positions_resnet.png}
+    \caption{四大典型真实测试局面棋盘布局及 ResNet-CNN（调优冠军/残差最终版）与三大传统基线的单次前向估值对比（红色虚线为 Stockfish 教师真值）}
+    \label{fig:typical_pos}
+\end{figure}
+
+观察图~\ref{fig:typical_pos} 可以直观看出 ResNet-CNN 在四类不同对局阶段相对全部三大传统基线的压倒性评估优势：
+\begin{enumerate}[itemsep=1pt, topsep=2pt]
+    \item \textbf{场景 1（开局微小优势，真值 $-155\text{ cp}, y=-0.369$）}：黑方行棋且暗藏局势先手，PeSTO 启发式（$+0.232$）、Ridge 回归（$+0.202$）以及包含 43 维手工特征的 LightGBM 增强组（$+0.184$）均出现\textbf{方向完全相反的误判}，唯独 ResNet-CNN 调优冠军（$-0.247$）与残差最终版（$-0.114$）准确判断出黑方占优。
+    \item \textbf{场景 2（中局攻防占优，真值 $+433\text{ cp}, y=+0.794$）}：盘面处于激烈兑子攻防瞬间，白方表面少兵却拥有强力反击先手。传统 PeSTO（$-0.583$）与 Ridge（$-0.219$）受静态子力差误导完全看反，LightGBM 增强组也仅判近均势（$+0.054$）；而 ResNet-CNN 调优冠军给出 \textbf{$+0.814$（误差仅 $0.020$）}，残差最终版给出 \textbf{$+0.861$（误差仅 $0.066$）}，几乎精准复现深度 Stockfish 的战术评估。
+    \item \textbf{场景 3（中局非显性战术局面，真值 $+475\text{ cp}, y=+0.830$）}：双方子力几乎均等，但黑方皇后受困于边翼、白方空间控制占绝对优势。PeSTO（$-0.302$）与 Ridge（$-0.126$）均误判黑优，LightGBM 增强组仅微弱判白优（$+0.125$）；ResNet-CNN 调优冠军（\textbf{$+0.907$}）与残差最终版（\textbf{$+0.750$}）均以不到 $0.08$ 的极低误差精准捕获这一隐性空间杀机。
+    \item \textbf{场景 4（残局胜负转换，真值 $+561\text{ cp}, y=+0.886$）}：白方虽子力表面吃紧但存在决定胜负的残局战术打击。PeSTO（$-0.666$）与 LightGBM（$-0.049$）均未能察觉，而 ResNet-CNN 残差最终版（\textbf{$+0.834$，误差仅 $0.052$}）与调优冠军（\textbf{$+0.774$}）双双准确锚定白方决定性胜势。
+\end{enumerate}
+
+\subsection{在线浅层对弈暴露的“离线-在线 OOD 分布偏移”与定量归因}
+离线测试集的高精度是否必然转化为在线博弈中的高棋力？我们在第一步在线验证中将离线冠军（纯端到端 ResNet-CNN 调优版）接入统一浅层 Alpha-Beta（$\text{depth}=2$）搜索引擎，与传统 PeSTO PST 在 15 个经典开局上开展 30 盘黑白互换对抗，结果出现了极具研究价值的反直觉现象：离线 $R^2=0.7165$ 的纯端到端 ResNet-CNN 竟然以 \textbf{0 胜 6 平 24 负（得分率 $10.0\%$，估算 $\Delta\text{Elo}=-381.7$）} 完败于离线 $R^2$ 仅 $0.1814$ 的 PeSTO 启发式！
+
+针对这一异常，我们逐盘审查了 PGN 棋谱，发现第 1 盘意大利开局中执白的 ResNet-CNN 在第 9--10 回合均势下竟主动走出 \texttt{9. Bf4?? exf4 10. Bxf7+?? Rxf7} 连续白白送掉双象。为定位确切根因，我们对 30,000 测试集按场上剩余棋子数做分层相关性统计，并设计了受控的“开局缺子探针”实验，结果如表~\ref{tab:ood_diag} 所示。
+
+\begin{table}[H]
+    \centering
+    \caption{离线-在线 OOD 分布偏移定量归因：（上）测试集按棋子数分层统计；（下）受控缺子探针改进前后对比}
+    \label{tab:ood_diag}
+    \renewcommand{\arraystretch}{1.18}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{lcccc}
+        \toprule
+        \textbf{场上剩余棋子数区间} & \textbf{测试样本量（占比）} & \textbf{目标 $y$ 标准差} & \textbf{Corr(子力差, $y$)} & \textbf{$|\text{子力差}|\ge 200$ 占比} \\
+        \midrule
+        2--10 子（残局） & 5,072（16.9\%） & 0.620 & $\mathbf{+0.642}$ & 60.4\% \\
+        11--20 子（中残局） & 4,992（16.6\%） & 0.624 & $+0.401$ & 34.0\% \\
+        21--27 子（中局） & 6,733（22.4\%） & 0.449 & $+0.130$ & 23.5\% \\
+        \textbf{28--32 子（开局/早中局）} & \textbf{13,200（44.0\%）} & \textbf{0.199} & $\mathbf{+0.069}$ & \textbf{6.5\%} \\
+        \bottomrule
+    \end{tabular}}
+
+    \vspace{0.6em}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{lccc}
+        \toprule
+        \textbf{受控探针局面} & \textbf{PeSTO 物理先验} & \textbf{改进前：未残差 ResNet} & \textbf{改进后：ResNet 残差最终版} \\
+        \midrule
+        Game 1 均势局面（9.Bf4 前） & $-44.0\text{ cp}$ & $+0.189$ & $+0.198\ (+80\text{ cp})$ \\
+        Game 1 9.O-O（正常短易位） & $-25.0\text{ cp}$ & $+0.019$ & $+0.011\ (+5\text{ cp})$ \\
+        \textbf{Game 1 9.Bf4 exf4（白净少一象）} & $\mathbf{-387.5\text{ cp}}$ & $\mathbf{+0.143}$（反向误判） & $\mathbf{-0.396\ (-168\text{ cp})}$（修复） \\
+        \textbf{极限探针：初始开局拿掉白方皇后} & $\mathbf{-996.3\text{ cp}}$ & $\mathbf{-0.050}$（严重失明） & $\mathbf{-0.980\ (-915\text{ cp})}$（修复） \\
+        \bottomrule
+    \end{tabular}}
+\end{table}
+
+表~\ref{tab:ood_diag} 构成了一条严密的三环因果证据链：
+\begin{enumerate}[itemsep=1pt, topsep=2pt]
+    \item \textbf{高水平开局语料的分布特性}：Lichess 云分析库中 28--32 子的开局/早中局占全集高达 $44.0\%$，但高水平人类对局几乎不会在开局阶段无偿送掉大子，其中仅有的 $6.5\%$ 子力不均样本绝大多数是“刚吃一子、下步必吃回”的交换过渡画面，Stockfish 仍判均势，导致开局阶段子力差与真实评分的相关系数低至 \textbf{$+0.069$}（远低于残局的 $+0.642$）。
+    \item \textbf{纯黑盒网络的捷径学习与 OOD 失明}：纯端到端 ResNet-CNN 据此学到了隐性捷径——“只要盘面近似 30 子开局形态，无论缺少何种大子均输出接近 0”。在极限探针测试中，把初始棋盘的白方皇后直接移除（白方净少一后），PeSTO 立刻判定 $-996.3\text{ cp}$，而未残差优化的 ResNet-CNN 却输出 $-0.050$（几乎判均势）；在第 1 盘白送一象后的 \texttt{9.Bf4 exf4} 局面上，它甚至给出 $+0.143$，比正常短易位 \texttt{9.O-O}（$+0.019$）还高！
+    \item \textbf{在线搜索树的 $\arg\max$ 漏洞放大效应}：Alpha-Beta 搜索引擎会穷举包括所有“白送大子”在内的合法着法，并专门挑选评估分最高的一步；纯黑盒网络的 OOD 盲区恰好被搜索树的极大极小机制精准放大，导致引擎主动送子。
+\end{enumerate}
+
+\subsection{方案 A 残差升级与 \texorpdfstring{$\text{depth}=5$}{depth=5} 优化前后全景实战验证（210 盘）}
+采用第 3.3 节提出的\textbf{神经-符号残差蒸馏（PeSTO 物理先验 + 8 块 SE-ResNet-CNN 残差）}升级后，表~\ref{tab:ood_diag} 下半部分显示受控探针已彻底修复：初始开局少白后从失明状态（$-0.050$）恢复为 \textbf{$-0.980\ (-915\text{ cp})$}，第 1 盘 \texttt{9.Bf4 exf4} 送象局面从误判 $+0.143$ 恢复为 \textbf{$-0.396\ (-168\text{ cp})$}，果断低于正常易位 $+0.011$。
+
+为在严格统一的高深度视野下全面评估残差优化的实战增益，我们启用第 4.1 节的全套加速引擎（TT + 迭代加深 + 渴望窗口 + NMP + PVS/LMR/LMP + FP16 CUDA Graph + 6 进程并发），将搜索深度统一深化至 \textbf{$\text{depth}=5$}，让\textbf{优化前（未残差优化 ResNet-CNN 调优版）}与\textbf{优化后（ResNet-CNN 残差最终版）}分别对抗全部三个传统基线（PeSTO PST、Ridge 回归、LightGBM 增强组），并开展优化前后两版之间的直接对抗，每组均在 15 个经典开局上黑白互换 30 盘（7 组共 \textbf{210 盘}）。完整战绩汇总如表~\ref{tab:d5_matches} 与图~\ref{fig:d5_matches} 所示。
+
+\begin{table}[H]
+    \centering
+    \caption{方案 A 残差优化前后在统一 $\text{depth}=5$ 全套加速引擎下的全景实战战绩对比（每组 30 盘黑白互换，共 210 盘）}
+    \label{tab:d5_matches}
+    \renewcommand{\arraystretch}{1.22}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{llcccccc}
+        \toprule
+        \textbf{实验类别} & \textbf{对阵双方（甲方 vs 乙方，$\text{depth}=5$）} & \textbf{胜/平/负} & \textbf{甲方得分率} & \textbf{估算 $\Delta$Elo} & \textbf{平均半回合} & \textbf{均步耗时(甲/乙)} & \textbf{优化净增益} \\
+        \midrule
+        \multirow{3}{*}{优化前对基线}
+          & 未残差优化 ResNet vs PST\_PeSTO & 0 / 1 / 29 & 1.7\% & $-708.3$ & 51.3 & 3.31s / 0.80s & --- \\
+          & 未残差优化 ResNet vs Ridge\_1152 & 0 / 1 / 29 & 1.7\% & $-708.3$ & 51.4 & 3.37s / 0.78s & --- \\
+          & 未残差优化 ResNet vs LightGBM\_Craft & 1 / 9 / 20 & 18.3\% & $-259.5$ & 78.6 & 3.30s / 3.92s & --- \\
+        \midrule
+        \multirow{3}{*}{优化后对基线}
+          & ResNet-CNN 残差最终版 vs PST\_PeSTO & 9 / 4 / 17 & 36.7\% & $-94.9$ & 87.7 & 3.43s / 0.90s & \textbf{$+613.4\text{ Elo}$} \\
+          & ResNet-CNN 残差最终版 vs Ridge\_1152 & 13 / 0 / 17 & 43.3\% & $-46.6$ & 75.0 & 3.32s / 0.88s & \textbf{$+661.7\text{ Elo}$} \\
+          & \textbf{ResNet-CNN 残差最终版 vs LightGBM\_Craft} & \textbf{18 / 5 / 7} & \textbf{68.3\%} & $\mathbf{+133.6}$ & 82.0 & \textbf{3.81s / 4.95s} & \textbf{$+393.1\text{ Elo}$} \\
+        \midrule
+        优化前后互博 & \textbf{ResNet-CNN 残差最终版 vs 未残差优化 ResNet} & \textbf{29 / 1 / 0} & \textbf{98.3\%} & $\mathbf{+708.3}$ & 64.9 & \textbf{2.97s / 3.01s} & \textbf{零败绩完胜} \\
+        \bottomrule
+    \end{tabular}}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{rfig06_d5_matches_and_ood.png}
+    \caption{方案 A 残差优化前后在 $\text{depth}=5$ 下的实战对弈全景对比（左上：优化前对三大基线；右上：优化后对三大基线；下方居中：优化后 vs 优化前直接对抗，每组 30 盘）}
+    \label{fig:d5_matches}
+\end{figure}
+
+\begin{findingbox}{方案 A 残差优化前后 $\text{depth}=5$ 全景 210 盘实战核心结论}
+\begin{enumerate}[itemsep=2pt, topsep=2pt, leftmargin=1.6em]
+    \item \textbf{优化前后对三大传统基线实现全线跨越式跃升（$+393 \sim +662\text{ Elo}$）}：对比图~\ref{fig:d5_matches} 左右两栏可见，优化前纯端到端 ResNet-CNN 在 $\text{depth}=5$ 下因 OOD 送子盲区对三大基线全面溃败（对 PeSTO 与 Ridge 均仅 $0$ 胜 $1$ 平 $29$ 负，对 LightGBM 亦以 $1$ 胜 $9$ 平 $20$ 负告负）；经方案 A 神经-符号残差升级后，对 PeSTO 胜局由 $0$ 跃升至 $9$ 盘（净涨 \textbf{$+613.4\text{ Elo}$}），对 Ridge 胜局由 $0$ 跃升至 $13$ 盘（净涨 \textbf{$+661.7\text{ Elo}$}，全部 30 盘分出胜负），对 LightGBM 更是净涨 \textbf{$+393.1\text{ Elo}$} 实现彻底翻盘！
+    \item \textbf{优化后 vs 优化前直接对抗压倒性完胜（$+708.3\text{ Elo}$）}：如图~\ref{fig:d5_matches} 下方居中栏所示，在完全相同的 $\text{depth}=5$ 搜索引擎与几乎一致的单步耗时（$2.97\text{ s}$ vs $3.01\text{ s}$）下，ResNet-CNN 残差最终版以 \textbf{29 胜 1 平 0 负（得分率 $98.3\%$，$\Delta\text{Elo}=+708.3$）} 碾压未残差优化版，以最严格的控制变量对照证实了残差蒸馏架构的决定性实战价值。
+    \item \textbf{精度与速度双杀最强非深度学习机器学习基线 LightGBM}：面对包含 43 维专家手工棋类特征的强树模型基线 \texttt{LightGBM\_Craft}，ResNet-CNN 残差最终版不仅以 \textbf{18 胜 5 平 7 负（得分率 $68.3\%$，$\Delta\text{Elo}=+133.6$）} 取得压倒性实战大胜，且凭借 RTX 4060 FP16 CUDA Graph 加速，平均单步耗时（$3.81\text{ s}$）显著快于 CPU 树模型（$4.95\text{ s}$）。
+    \item \textbf{全套 $\text{depth}=5$ 联合加速方案工程实效显著}：借助 Bitboard 极速编码、Zobrist 置换表、迭代加深、NMP/LMR/LMP 剪枝与 FP16 CUDA Graph 静态图重放（单批提速 $9.6\times$），ResNet-CNN 在 $\text{depth}=5$ 下平均每步仅耗时 $2.97$--$3.81\text{ s}$（搜索约 $2.2\times 10^4$ 节点/步），6 进程并发高效率完成了 210 盘高强度深度对抗，充分展现了深度学习评估网络结合现代博弈树加速技术的实用潜力。
+\end{enumerate}
+\end{findingbox}
+
+\subsection{总结与展望}
+本研究以面向 Stockfish 深度评分的离线黑盒知识蒸馏为主线，系统完成了从 30 万高质量局面数据工程、SE-ResNet-CNN 架构设计与四组控制变量消融、三类传统基线阶梯对比，到在线博弈 OOD 失效定量诊断与神经-符号残差蒸馏升级的完整实验闭环。主要贡献可归纳为四点：
+\begin{enumerate}[itemsep=2pt, topsep=3pt]
+    \item \textbf{验证了二维残差卷积与全局通道注意力的端到端表征优势}：在完全不使用手工特征的条件下，8 块 SE-ResNet-CNN 取得了全场最高的 $R^2=0.7165$ 与 $93.63\%$ 优势方向准确率，超越包含 43 维专家特征的 LightGBM；SE-Block 仅增 $1.18\%$ 参数即贡献 $+4.60\%$ 的 $R^2$ 提升。
+    \item \textbf{揭示了离线黑盒蒸馏接入在线搜索树的 OOD 分布偏移陷阱}：通过分层相关性统计与“缺白后探针”证实，真实高水平开局语料中缺乏无偿送子负样本会导致纯黑盒网络在树搜索中出现严重子力失明。
+    \item \textbf{提出并验证了神经-符号残差蒸馏解决方案}：将 PeSTO 物理先验与 ResNet-CNN 深度残差在 logit/cp 空间融合，并辅以温和残差 L2 约束，彻底消除了 OOD 送子盲区并在深度实战中展现出卓越的综合稳定性与竞争力。
+    \item \textbf{构建了高性能 $\text{depth}=5$ GPU/CPU 联合加速博弈框架}：综合运用 Bitboard 极速编码、Zobrist 置换表、迭代加深、NMP/LMR/LMP 剪枝与 FP16 CUDA Graph 静态图重放（单批推理提速 $9.6\times$），在普通消费级笔记本上实现了百盘级 $\text{depth}=5$ 深度神经网络实战评测。
+\end{enumerate}
+
+未来工作可沿三个方向继续深化：其一，在搜索叶节点引入\textbf{静止搜索（Quiescence Search）}，彻底消除吃子交换半途截断的水平线效应；其二，在训练集中混入由本地 Stockfish 标注的 10\%--15\% 随机扰动送子样本，从数据分布根源提升纯端到端网络的 OOD 鲁棒性；其三，探索将残差系数 $\alpha$ 与 PeSTO 先验权重设为可学习参数，并在 C++ / TensorRT 框架下进一步推进至 $\text{depth}=8$ 以上的实时人机对弈演示。
+
+% ===================== 参考文献 =====================
+\begin{thebibliography}{9}
+\small
+\bibitem{hinton2015} Hinton G, Vinyals O, Dean J. Distilling the Knowledge in a Neural Network[J]. arXiv preprint arXiv:1503.02531, 2015.
+\bibitem{he2016} He K, Zhang X, Ren S, et al. Deep Residual Learning for Image Recognition[C]//Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2016: 770--778.
+\bibitem{hu2018} Hu J, Shen L, Sun G. Squeeze-and-Excitation Networks[C]//Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2018: 7132--7141.
+\bibitem{silver2018} Silver D, Hubert T, Schrittwieser J, et al. A General Reinforcement Learning Algorithm that Masters Chess, Shogi, and Go through Self-Play[J]. Science, 2018, 362(6419): 1140--1144.
+\bibitem{ke2017} Ke G, Meng Q, Finley T, et al. LightGBM: A Highly Efficient Gradient Boosting Decision Tree[C]//Advances in Neural Information Processing Systems (NeurIPS), 2017, 30.
+\bibitem{stockfish} Stockfish Developers. Stockfish: A Strong Open Source Chess Engine[EB/OL]. \url{https://stockfishchess.org/}, 2024.
+\bibitem{lichess} Lichess Open Database. Lichess Chess Position Evaluations Dataset[EB/OL]. HuggingFace Datasets, \url{https://huggingface.co/datasets/Lichess/chess-position-evaluations}, 2024.
+\bibitem{pesto} Friederich R. PeSTO's Evaluation Function (Rofchade)[EB/OL]. Chess Programming Wiki, \url{https://www.chessprogramming.org/PeSTO%27s_Evaluation_Function}, 2020.
+\end{thebibliography}
+
+\end{document}

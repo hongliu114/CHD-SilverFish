@@ -1,0 +1,5 @@
+﻿match_id,player_a,player_b,depth,games,wins_a,draws,losses_a,win_rate_a,draw_rate,loss_rate_a,score_rate_a,est_elo_diff_a_minus_b,avg_plies,avg_a_ms_per_move,avg_b_ms_per_move,avg_a_nodes_per_move,elapsed_s,pgn_path
+d5_resnet_vs_pst,ResNet-CNN 残差最终版,PST_PeSTO,5,30,9,4,17,0.3,0.1333,0.5667,0.3667,-94.9,87.7,3425.7,898.0,21648.7,1014.9,outputs\matches\d5_resnet_vs_pst.pgn
+d5_resnet_vs_ridge,ResNet-CNN 残差最终版,Ridge_1152,5,30,13,0,17,0.4333,0.0,0.5667,0.4333,-46.6,75.0,3318.1,878.0,22364.2,772.5,outputs\matches\d5_resnet_vs_ridge.pgn
+d5_resnet_vs_lgbm,ResNet-CNN 残差最终版,LightGBM_Craft,5,30,18,5,7,0.6,0.1667,0.2333,0.6833,133.6,89.8,3812.9,4945.2,20471.1,1875.2,outputs\matches\d5_resnet_vs_lgbm.pgn
+d5_resnet_vs_raw_resnet,ResNet-CNN 残差最终版,ResNet-CNN 未残差优化版,5,30,29,1,0,0.9667,0.0333,0.0,0.9833,708.3,59.7,2971.4,3006.0,19556.1,886.6,outputs\matches\d5_resnet_vs_raw_resnet.pgn

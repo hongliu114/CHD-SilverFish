@@ -1,0 +1,54 @@
+[
+  {
+    "scene": "场景 1：开局微小优势局面",
+    "test_idx": 5690,
+    "fen": "r2qkb1r/ppp1pppp/1nn5/4B3/2PP4/5B2/PP3PPP/RN1QK2R b KQkq -",
+    "depth": 30,
+    "true_cp": -155.0,
+    "true_y": -0.3692,
+    "pred_resnet_tuned": -0.2468,
+    "pred_resnet_resid": -0.1143,
+    "pred_lgbm_craft": 0.1839,
+    "pred_ridge": 0.2024,
+    "pred_pst": 0.2318
+  },
+  {
+    "scene": "场景 2：中局子力与局势占优局面",
+    "test_idx": 1407,
+    "fen": "2k4r/1p3p2/3q1p2/1Q1P1P2/3ppB2/3P2r1/2P3K1/5R2 w - -",
+    "depth": 26,
+    "true_cp": 433.0,
+    "true_y": 0.7941,
+    "pred_resnet_tuned": 0.8138,
+    "pred_resnet_resid": 0.8606,
+    "pred_lgbm_craft": 0.0544,
+    "pred_ridge": -0.2194,
+    "pred_pst": -0.5829
+  },
+  {
+    "scene": "场景 3：中局非显性战术局面（子力近均等但含深层优势）",
+    "test_idx": 20324,
+    "fen": "3rr1k1/1p2bppp/3ppn2/1Q6/P3PP2/4BB2/q5PP/R1R4K b - -",
+    "depth": 26,
+    "true_cp": 475.0,
+    "true_y": 0.8298,
+    "pred_resnet_tuned": 0.9071,
+    "pred_resnet_resid": 0.75,
+    "pred_lgbm_craft": 0.1247,
+    "pred_ridge": -0.1256,
+    "pred_pst": -0.3023
+  },
+  {
+    "scene": "场景 4：残局胜负转换局面",
+    "test_idx": 25887,
+    "fen": "R4nk1/6p1/8/5b2/P1pN3b/5p2/8/5K2 w - -",
+    "depth": 27,
+    "true_cp": 561.0,
+    "true_y": 0.8859,
+    "pred_resnet_tuned": 0.7737,
+    "pred_resnet_resid": 0.8336,
+    "pred_lgbm_craft": -0.0492,
+    "pred_ridge": 0.1212,
+    "pred_pst": -0.6661
+  }
+]

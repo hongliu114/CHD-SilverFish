@@ -1,0 +1,30 @@
+{
+  "source": "Lichess/chess-position-evaluations",
+  "total_samples": 300000,
+  "train_samples": 240000,
+  "val_samples": 30000,
+  "test_samples": 30000,
+  "non_mate_samples": 276000,
+  "mate_samples": 24000,
+  "mate_ratio": 0.08,
+  "min_depth": 20,
+  "depth_median": 30.0,
+  "depth_mean": 39.68,
+  "tanh_scale": 400.0,
+  "num_planes": 18,
+  "seed": 42,
+  "non_mate_cp_percentiles": {
+    "1": -791.0,
+    "5": -372.0,
+    "25": -12.0,
+    "50": 13.0,
+    "75": 75.0,
+    "95": 597.0,
+    "99": 1828.04
+  },
+  "target_mean": 0.13375,
+  "target_std": 0.4624,
+  "white_to_move_ratio": 0.5207,
+  "cache_file_mb": 343.73,
+  "elapsed_seconds": 6.13
+}

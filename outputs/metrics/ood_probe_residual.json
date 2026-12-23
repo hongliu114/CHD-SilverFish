@@ -1,0 +1,34 @@
+[
+  {
+    "case": "Game1 均势局面 (9.Bf4 前)",
+    "pst_cp": -44.0,
+    "NNUE_Res_y": 0.0693,
+    "NNUE_Res_cp": 27.8,
+    "ResNet_Res_y": 0.1978,
+    "ResNet_Res_cp": 80.2
+  },
+  {
+    "case": "Game1 9.Bf4 exf4 (白净少一象)",
+    "pst_cp": -387.5,
+    "NNUE_Res_y": -0.3289,
+    "NNUE_Res_cp": -136.6,
+    "ResNet_Res_y": -0.3961,
+    "ResNet_Res_cp": -167.6
+  },
+  {
+    "case": "Game1 9.O-O (正常短易位)",
+    "pst_cp": -25.0,
+    "NNUE_Res_y": 0.0368,
+    "NNUE_Res_cp": 14.7,
+    "ResNet_Res_y": 0.0113,
+    "ResNet_Res_cp": 4.5
+  },
+  {
+    "case": "极限探针：初始开局少白后",
+    "pst_cp": -996.3,
+    "NNUE_Res_y": -0.9817,
+    "NNUE_Res_cp": -937.1,
+    "ResNet_Res_y": -0.9796,
+    "ResNet_Res_cp": -915.3
+  }
+]

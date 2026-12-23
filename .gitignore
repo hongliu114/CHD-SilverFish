@@ -1,0 +1,51 @@
+# Python & virtual environments
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Datasets (>100 MB; regenerate via `python -m src.preprocess`)
+data/
+
+# Model checkpoints (keep only the 2.64 MB mainline weight for instant play;
+# publish full 9-model weights via GitHub Releases)
+checkpoints/*
+!checkpoints/resnet_cnn_residual_best.pt
+
+# LaTeX build artifacts
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc
+report/*.fls
+report/*.fdb_latexmk
+report/*.synctex.gz
+report/*.pdf
+
+# Private course-submission originals (containing personal student info)
+# Public sanitized copies are tracked in docs/GUIDE.md, report/SilverFish_Report_public.tex,
+# and src/build_slides_public.py.
+/guide.md
+/report/SilverFish_Report.tex
+/src/build_slides.py
+/SilverFish_Report.pdf
+/SilverFish_Slides.html
+/SilverFish_Research_Report.html
+
+# Large compiled public release artifacts (upload to GitHub Releases instead)
+release_public/
+
+# Exploratory early figures (README uses outputs/figures_report/)
+outputs/figures/

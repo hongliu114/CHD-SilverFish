@@ -1,0 +1,98 @@
+[
+  {
+    "scene": "场景 1：开局均势局面",
+    "test_idx": 5,
+    "fen": "rnb1kbnr/pp2pppp/8/2pq4/8/1PN5/P1PP1PPP/R1BQKBNR b KQkq -",
+    "depth": 30,
+    "true_cp": 24.0,
+    "true_y": 0.0599,
+    "predictions_y": {
+      "Stockfish 真值 (教师)": 0.0599,
+      "ResNet-CNN 调优版": -0.0277,
+      "NNUE-MLP 调优版": -0.0376,
+      "LightGBM 增强组": -0.0036,
+      "Ridge 回归": -0.0909,
+      "PeSTO 传统启发式": 0.03
+    },
+    "predictions_cp": {
+      "Stockfish 真值 (教师)": 24.0,
+      "ResNet-CNN 调优版": -11.1,
+      "NNUE-MLP 调优版": -15.1,
+      "LightGBM 增强组": -1.4,
+      "Ridge 回归": -36.5,
+      "PeSTO 传统启发式": 12.0
+    }
+  },
+  {
+    "scene": "场景 2：中局子力占优局面",
+    "test_idx": 404,
+    "fen": "3rr1k1/p4ppp/6b1/1P1Q3B/8/2B1q3/6PP/R4R1K w - -",
+    "depth": 38,
+    "true_cp": 471.0,
+    "true_y": 0.8267,
+    "predictions_y": {
+      "Stockfish 真值 (教师)": 0.8267,
+      "ResNet-CNN 调优版": -0.1734,
+      "NNUE-MLP 调优版": 0.5695,
+      "LightGBM 增强组": 0.219,
+      "Ridge 回归": 0.0482,
+      "PeSTO 传统启发式": 0.4917
+    },
+    "predictions_cp": {
+      "Stockfish 真值 (教师)": 471.0,
+      "ResNet-CNN 调优版": -70.1,
+      "NNUE-MLP 调优版": 258.7,
+      "LightGBM 增强组": 89.1,
+      "Ridge 回归": 19.3,
+      "PeSTO 传统启发式": 215.3
+    }
+  },
+  {
+    "scene": "场景 3：中局非显性战术局面（子力近均等但含深层优势）",
+    "test_idx": 387,
+    "fen": "8/8/p2bk1p1/1pBp1pP1/1P5P/2P2K2/1P6/8 w - -",
+    "depth": 32,
+    "true_cp": 413.0,
+    "true_y": 0.7749,
+    "predictions_y": {
+      "Stockfish 真值 (教师)": 0.7749,
+      "ResNet-CNN 调优版": 0.2382,
+      "NNUE-MLP 调优版": 0.7772,
+      "LightGBM 增强组": 0.391,
+      "Ridge 回归": 0.2303,
+      "PeSTO 传统启发式": 0.0904
+    },
+    "predictions_cp": {
+      "Stockfish 真值 (教师)": 413.0,
+      "ResNet-CNN 调优版": 97.2,
+      "NNUE-MLP 调优版": 415.3,
+      "LightGBM 增强组": 165.2,
+      "Ridge 回归": 93.8,
+      "PeSTO 传统启发式": 36.3
+    }
+  },
+  {
+    "scene": "场景 4：残局胜负转换局面（黑方优势）",
+    "test_idx": 1753,
+    "fen": "8/6p1/6k1/7p/7P/6P1/p4RK1/6r1 w - -",
+    "depth": 36,
+    "true_cp": -348.0,
+    "true_y": -0.7014,
+    "predictions_y": {
+      "Stockfish 真值 (教师)": -0.7014,
+      "ResNet-CNN 调优版": -0.5072,
+      "NNUE-MLP 调优版": -0.8322,
+      "LightGBM 增强组": -0.4025,
+      "Ridge 回归": -0.2914,
+      "PeSTO 传统启发式": -0.5858
+    },
+    "predictions_cp": {
+      "Stockfish 真值 (教师)": -348.0,
+      "ResNet-CNN 调优版": -223.6,
+      "NNUE-MLP 调优版": -478.1,
+      "LightGBM 增强组": -170.6,
+      "Ridge 回归": -120.0,
+      "PeSTO 传统启发式": -268.5
+    }
+  }
+]

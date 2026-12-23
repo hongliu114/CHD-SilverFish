@@ -1,0 +1,8 @@
+﻿match_id,player_a,player_b,depth,games,wins_a,draws,losses_a,win_rate_a,draw_rate,loss_rate_a,score_rate_a,est_elo_diff_a_minus_b,avg_plies,elapsed_s,pgn_path
+res_resnet_vs_pst,ResNet-CNN 残差版,PST_PeSTO,2,30,4,16,10,0.1333,0.5333,0.3333,0.4,-70.4,60.5,341.1,outputs\matches\res_resnet_vs_pst.pgn
+res_resnet_vs_ridge,ResNet-CNN 残差版,Ridge_1152,2,30,4,20,6,0.1333,0.6667,0.2,0.4667,-23.2,58.6,313.8,outputs\matches\res_resnet_vs_ridge.pgn
+res_resnet_vs_lgbm,ResNet-CNN 残差版,LightGBM_Craft,2,30,12,18,0,0.4,0.6,0.0,0.7,147.2,69.4,462.2,outputs\matches\res_resnet_vs_lgbm.pgn
+res_nnue_vs_pst,NNUE-MLP 残差版,PST_PeSTO,2,30,4,16,10,0.1333,0.5333,0.3333,0.4,-70.4,63.9,192.5,outputs\matches\res_nnue_vs_pst.pgn
+res_nnue_vs_ridge,NNUE-MLP 残差版,Ridge_1152,2,30,2,20,8,0.0667,0.6667,0.2667,0.4,-70.4,60.1,177.0,outputs\matches\res_nnue_vs_ridge.pgn
+res_nnue_vs_lgbm,NNUE-MLP 残差版,LightGBM_Craft,2,30,14,12,4,0.4667,0.4,0.1333,0.6667,120.4,62.1,233.2,outputs\matches\res_nnue_vs_lgbm.pgn
+res_resnet_vs_nnue,ResNet-CNN 残差版,NNUE-MLP 残差版,2,30,8,19,3,0.2667,0.6333,0.1,0.5833,58.5,65.0,399.7,outputs\matches\res_resnet_vs_nnue.pgn

@@ -1,0 +1,360 @@
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "1"]
+[White "NNUE-MLP 残差版"]
+[Black "LightGBM_Craft"]
+[Result "1-0"]
+[Opening "意大利开局 (Italian)"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. O-O Nd4 5. Bxf7+ Kxf7 6. Nxe5+ Ke8 7. Qh5+ Ke7 8. Qf7+ Kd6 9. Qxg7 Ne2+ 10. Kh1 Bxf2 11. Nf7+ Ke6 12. Nxd8+ Kd6 13. e5+ Kc5 14. b4+ Kd4 15. c3+ Ke4 16. d3+ Kxd3 17. Rd1+ Ke4 18. Nd2+ Kf4 19. g3+ Bxg3 20. hxg3+ Kf5 21. g4+ Kf4 22. Ne4+ Kxe4 23. Re1 d5 24. Rxe2+ Kf3 25. Re3+ Kf2 26. g5 Nf6 27. Qxf6+ Bf5 28. Qxf5# 1-0
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "2"]
+[White "LightGBM_Craft"]
+[Black "NNUE-MLP 残差版"]
+[Result "0-1"]
+[Opening "意大利开局 (Italian)"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. O-O Nf6 5. d4 exd4 6. Bxf7+ Kxf7 7. Nc3 Kg8 8. e5 Rb8 9. Bg5 d5 10. Rc1 Be7 11. Re1 Be6 12. exf6 Ba3 13. bxa3 b5 14. Rxe6 gxf6 15. Rxc6 dxc3 16. Bh6 Rc8 17. Qf1 Qe7 18. Nd4 Qxa3 19. Re1 b4 20. Ree6 Qxa2 21. Rxc3 a5 22. Rh3 a4 23. Be3 h5 24. Rg3+ Kf7 25. Rh3 Rh7 26. Ra6 Kg6 27. Qd3+ Kf7 28. Qxh7+ Ke8 29. Rxa4 Qb1+ 30. Bc1 Qxc1# 0-1
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "3"]
+[White "NNUE-MLP 残差版"]
+[Black "LightGBM_Craft"]
+[Result "0-1"]
+[Opening "西班牙开局 (Ruy Lopez)"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Bd3 d5 5. exd5 Qxd5 6. Nd4 Qxd4 7. Qh5 e4 8. Bxe4 Qxe4+ 9. Kd1 Nd4 10. Nc3 Bg4+ 11. Qxg4 Qxg4+ 12. f3 Qxg2 13. Re1+ Kd7 14. Nd5 Bd6 15. h4 Qxf3+ 16. Re2 Qxe2# 0-1
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "4"]
+[White "LightGBM_Craft"]
+[Black "NNUE-MLP 残差版"]
+[Result "1/2-1/2"]
+[Opening "西班牙开局 (Ruy Lopez)"]
+[Termination "threefold_repetition"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. d4 axb5 5. Bg5 Bb4+ 6. Nc3 Bxc3+ 7. bxc3 d6 8. Bxd8 Nxd8 9. O-O Ne6 10. dxe5 dxe5 11. Rb1 Rxa2 12. Nxe5 Nf6 13. Rxb5 O-O 14. Nxf7 Rxf7 15. e5 Ne4 16. Re1 Rf4 17. Qh5 Bd7 18. Rxb7 N6g5 19. Rb8+ Rf8 20. Rxf8+ Kxf8 21. Qh4 Nh3+ 22. gxh3 Rb2 23. Rxe4 Be6 24. Qd8+ Kf7 25. Qxc7+ Kg6 26. Qc5 Kh5 27. Rh4+ Kxh4 28. Qe7+ Kh5 29. Qe8+ Kh4 30. Qd8+ Kh5 31. Qe8+ Kh4 32. Qd8+ Kh5 1/2-1/2
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "5"]
+[White "NNUE-MLP 残差版"]
+[Black "LightGBM_Craft"]
+[Result "1-0"]
+[Opening "西西里防御 (Sicilian)"]
+[Termination "checkmate"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nc6 5. Nxc6 bxc6 6. Nd2 Nf6 7. h4 Qa5 8. Qe2 Rb8 9. Rh2 Bf5 10. exf5 Qd5 11. Kd1 g6 12. Rb1 Bg7 13. fxg6 hxg6 14. g3 O-O 15. Bh3 Qd4 16. b4 d5 17. h5 Ng4 18. hxg6 e5 19. Rb3 Nxf2+ 20. Rxf2 fxg6 21. Rxf8+ Rxf8 22. Be6+ Kh8 23. Qh2+ Qh4 24. Qxh4+ Bh6 25. Qxh6# 1-0
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "6"]
+[White "LightGBM_Craft"]
+[Black "NNUE-MLP 残差版"]
+[Result "1/2-1/2"]
+[Opening "西西里防御 (Sicilian)"]
+[Termination "threefold_repetition"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Qa5+ 5. b4 Qxb4+ 6. Nc3 Qxc3+ 7. Bd2 Qc7 8. Qh5 Nf6 9. Qb5+ Bd7 10. Nc6 Nxc6 11. Bc1 h5 12. Ba3 a6 13. Qc4 d5 14. exd5 Rc8 15. Rc1 Qa5+ 16. c3 Qxa3 17. Rg1 Qxc1+ 18. Ke2 Qb2+ 19. Ke1 Qa1+ 20. Kd2 Qb2+ 21. Ke1 Qa1+ 22. Kd2 Qb2+ 1/2-1/2
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "7"]
+[White "NNUE-MLP 残差版"]
+[Black "LightGBM_Craft"]
+[Result "1-0"]
+[Opening "法兰西防御 (French)"]
+[Termination "checkmate"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Nf6 4. exd5 exd5 5. Qe2+ Be7 6. Nf3 O-O 7. Rb1 Bg4 8. Bd2 Bxf3 9. Qxf3 Bb4 10. Qf5 Re8+ 11. Be3 Ng4 12. Qxg4 Bxc3+ 13. bxc3 Rxe3+ 14. fxe3 Nc6 15. Bb5 Qf6 16. Bxc6 bxc6 17. Rb7 Rb8 18. Rxb8+ Qd8 19. Rxd8# 1-0
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "8"]
+[White "LightGBM_Craft"]
+[Black "NNUE-MLP 残差版"]
+[Result "1/2-1/2"]
+[Opening "法兰西防御 (French)"]
+[Termination "threefold_repetition"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Nf6 4. Bb5+ Nc6 5. e5 Bb4 6. Nf3 a6 7. Ng5 axb5 8. Nxh7 Rxh7 9. exf6 Qxf6 10. Rg1 Qh4 11. Qe2 Nxd4 12. Qe5 Nxc2+ 13. Kd2 Qxf2+ 14. Kd1 Qxg1+ 15. Kxc2 Bf8 16. Nxd5 Qf2+ 17. Kb1 Ra4 18. Nxc7+ Ke7 19. Bg5+ Kd7 20. Nxb5 Qg1+ 21. Bc1 Ke7 22. Nc7 Rc4 23. Nd5+ Kd8 24. Qg5+ Ke8 25. Nb6 Qxb6 26. h4 Qf2 27. Qb5+ Ke7 28. Qg5+ Ke8 29. Qb5+ Ke7 30. Qg5+ 1/2-1/2
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "9"]
+[White "NNUE-MLP 残差版"]
+[Black "LightGBM_Craft"]
+[Result "1/2-1/2"]
+[Opening "卡罗-康防御 (Caro-Kann)"]
+[Termination "threefold_repetition"]
+
+1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Qxd4 5. Qxd4 e5 6. Qe3 Bb4+ 7. Kd1 Bg4+ 8. Be2 Bxe2+ 9. Nxe2 g5 10. Nxg5 Nf6 11. Rf1 Rg8 12. Qxe5+ Kf8 13. Qxf6 Rxg5 14. Qxg5 a5 15. h4 a4 16. Be3 Ra6 17. Qg3 b5 18. Ng1 Ke7 19. Qe5+ Kf8 20. h5 Nd7 21. Qh8+ Ke7 22. Kc1 Ke6 23. Qe8+ Kf5 24. Qxd7+ Kf6 25. Qe8 Kf5 26. g3 Ra5 27. h6 Ra6 28. Bf4 Ra5 29. Kb1 Ra6 30. Qe3 Ra5 31. g4+ Kxg4 32. Qg3+ Kf5 33. f3 Ra6 34. Rd1 c5 35. Qg4+ Kf6 36. Qg3 Kf5 37. Qg4+ Kf6 38. Qg3 1/2-1/2
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "10"]
+[White "LightGBM_Craft"]
+[Black "NNUE-MLP 残差版"]
+[Result "1/2-1/2"]
+[Opening "卡罗-康防御 (Caro-Kann)"]
+[Termination "threefold_repetition"]
+
+1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Qa5+ 5. b4 Qxb4+ 6. c3 Qa5 7. Nf3 Nf6 8. Rg1 Be6 9. d5 cxd5 10. Ne5 Nc6 11. Nd6+ exd6 12. Nxf7 Bxf7 13. Bd3 Be7 14. Qb3 Rc8 15. Qxb7 Qxc3+ 16. Bd2 Qxa1+ 17. Bb1 Qe5+ 18. Be3 Qc3+ 19. Ke2 Qc4+ 20. Ke1 Qc3+ 21. Ke2 Qc4+ 22. Ke1 1/2-1/2
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "11"]
+[White "NNUE-MLP 残差版"]
+[Black "LightGBM_Craft"]
+[Result "1-0"]
+[Opening "后翼弃兵拒受 (QGD)"]
+[Termination "checkmate"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. cxd5 exd5 5. Nf3 Bb4 6. e3 O-O 7. Bb5 Nc6 8. Qc2 Bh3 9. gxh3 Na5 10. h4 Rb8 11. h5 Bxc3+ 12. bxc3 c6 13. Be2 b5 14. Rf1 Ng4 15. a4 Nxf2 16. Rxf2 bxa4 17. Ba3 f5 18. Bxf8 Qxf8 19. Rg2 Qd6 20. Qxa4 c5 21. h6 cxd4 22. Rxg7+ Kh8 23. Qxa5 dxe3 24. Bd3 Qf4 25. Qxd5 Re8 26. Rgxa7 Qxh6 27. Qxf5 e2 28. Rd7 Qc1+ 29. Rxc1 Kg8 30. Qxh7+ Kf8 31. Qh8# 1-0
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "12"]
+[White "LightGBM_Craft"]
+[Black "NNUE-MLP 残差版"]
+[Result "1-0"]
+[Opening "后翼弃兵拒受 (QGD)"]
+[Termination "checkmate"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. cxd5 Nxd5 5. Qa4+ c6 6. Bh6 Nxc3 7. bxc3 gxh6 8. O-O-O Rg8 9. e4 Qg5+ 10. Kb1 Nd7 11. Nf3 Qe7 12. Re1 Bg7 13. Bc4 Nf6 14. Ne5 a5 15. Bd3 h5 16. Bc2 h4 17. Reg1 Rf8 18. Nc4 Ng4 19. e5 f5 20. f4 Qf7 21. g3 b5 22. Nd6+ Ke7 23. Nxf5+ exf5 24. Qa3+ c5 25. Qxc5+ Ke8 26. Qxb5+ Kd8 27. Kc1 Rh8 28. Rd1 Be6 29. Rhf1 Ke7 30. Qb7+ Bd7 31. Rf3 Rhe8 32. e6 Qxe6 33. Rdf1 a4 34. Rd1 Qxa2 35. Re1+ Kf7 36. Qxd7+ Re7 37. Rxe7+ Kg6 38. Rxg7+ Kh5 39. Qxf5+ Kh6 40. Rxh7# 1-0
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "13"]
+[White "NNUE-MLP 残差版"]
+[Black "LightGBM_Craft"]
+[Result "1/2-1/2"]
+[Opening "斯拉夫防御 (Slav)"]
+[Termination "threefold_repetition"]
+
+1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. cxd5 cxd5 5. a4 Nc6 6. Nc3 Qa5 7. Ra3 Ne4 8. h4 Be6 9. h5 Nxd4 10. Nxd4 Qxc3+ 11. bxc3 Bg4 12. a5 e5 13. Qa4+ b5 14. Qxb5+ Ke7 15. Nc6+ Ke8 16. Nxe5+ Kd8 17. Nxf7+ Kc8 18. Qe8+ Kc7 19. Bf4+ Bd6 20. Bxd6+ Nxd6 21. Qe5 Rhg8 22. Qxd6+ Kc8 23. a6 h6 24. Ra4 g5 25. Rxg4 d4 26. Nxh6 Rb8 27. Nxg8 Rb1+ 28. Kd2 dxc3+ 29. Kxc3 Rc1+ 30. Kd4 Rd1+ 31. Kc5 Rc1+ 32. Kb5 Rb1+ 33. Kc5 Rc1+ 34. Kb5 Rb1+ 35. Kc5 1/2-1/2
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "14"]
+[White "LightGBM_Craft"]
+[Black "NNUE-MLP 残差版"]
+[Result "0-1"]
+[Opening "斯拉夫防御 (Slav)"]
+[Termination "checkmate"]
+
+1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. cxd5 cxd5 5. Ne5 Nc6 6. Qa4 Qb6 7. Qxc6+ bxc6 8. g4 Nxg4 9. Nxf7 Qa5+ 10. b4 Qxb4+ 11. Nc3 Rg8 12. Ba3 Qxc3+ 13. Kd1 Nxf2# 0-1
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "15"]
+[White "NNUE-MLP 残差版"]
+[Black "LightGBM_Craft"]
+[Result "1/2-1/2"]
+[Opening "古印度防御 (King's Indian)"]
+[Termination "threefold_repetition"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. Nf3 O-O 5. h3 Re8 6. a4 d5 7. cxd5 Nxd5 8. Nxd5 Qxd5 9. Bh6 Bxh6 10. Qc2 Qa5+ 11. b4 Qxb4+ 12. Nd2 Bxd2+ 13. Qxd2 Qxd2+ 14. Kxd2 Bf5 15. a5 c5 16. Ra3 g5 17. e4 Bg6 18. Kc2 cxd4 19. Bc4 Nc6 20. Rg1 Ne5 21. g3 Nxc4 22. a6 Nxa3+ 23. Kd1 bxa6 24. e5 Kh8 25. Re1 Kg8 26. f4 gxf4 27. h4 fxg3 28. Rf1 Kh8 29. Re1 Kg8 30. Rf1 Kh8 31. Re1 1/2-1/2
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "16"]
+[White "LightGBM_Craft"]
+[Black "NNUE-MLP 残差版"]
+[Result "0-1"]
+[Opening "古印度防御 (King's Indian)"]
+[Termination "checkmate"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. Nf3 O-O 5. c5 Re8 6. Nb5 c6 7. Nd6 exd6 8. Qa4 h5 9. Ng5 b5 10. cxb6 axb6 11. Qc4 b5 12. Qxf7+ Kh8 13. Qxe8+ Qxe8 14. d5 h4 15. e4 cxd5 16. e5 Qxe5+ 17. Be2 Ba6 18. Nf7+ Kg8 19. Nxd6 Nc6 20. O-O g5 21. Bf3 Bf8 22. g4 Nxg4 23. Rd1 Qxh2+ 24. Kf1 Qxf2# 0-1
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "17"]
+[White "NNUE-MLP 残差版"]
+[Black "LightGBM_Craft"]
+[Result "1/2-1/2"]
+[Opening "尼姆佐-印度防御 (Nimzo)"]
+[Termination "threefold_repetition"]
+
+1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. Nf3 Bxc3+ 5. bxc3 a5 6. h3 c5 7. dxc5 O-O 8. Qc2 Re8 9. Rg1 b5 10. cxb5 Ba6 11. bxa6 d5 12. cxd6 Qxd6 13. Be3 Ng4 14. hxg4 Rxa6 15. Ng5 Qh2 16. Rh1 Qxh1 17. Bf4 Qg1 18. Qxh7+ Kf8 19. Qh8+ Ke7 20. Qh7 Rf8 21. e3 Rc6 22. a4 Rc4 23. Bg3 Rxa4 24. Rc1 Rh8 25. Qxh8 Rxg4 26. Bxb8 Rxg5 27. Kd2 a4 28. Bf4 Rd5+ 29. Kc2 g6 30. Qh4+ Kf8 31. Qh8+ Ke7 32. Qh4+ Kf8 33. Qh8+ 1/2-1/2
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "18"]
+[White "LightGBM_Craft"]
+[Black "NNUE-MLP 残差版"]
+[Result "0-1"]
+[Opening "尼姆佐-印度防御 (Nimzo)"]
+[Termination "checkmate"]
+
+1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. Nf3 Bxc3+ 5. bxc3 O-O 6. Ba3 Re8 7. Bc5 b5 8. cxb5 Bb7 9. e4 Bxe4 10. Rb1 Bxb1 11. Ne5 Bf5 12. Qa4 Nd5 13. b6 axb6 14. Qb5 bxc5 15. Bc4 Nxc3 16. Qb7 Qg5 17. O-O Ra4 18. Kh1 Nc6 19. Bxe6 Nxe5 20. Bxf7+ Nxf7 21. h4 Qxh4+ 22. Kg1 Ne2# 0-1
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "19"]
+[White "NNUE-MLP 残差版"]
+[Black "LightGBM_Craft"]
+[Result "1-0"]
+[Opening "英国式开局 (English)"]
+[Termination "checkmate"]
+
+1. c4 e5 2. Nc3 Nf6 3. Nf3 Nc6 4. Nxe5 Nxe5 5. Qa4 b5 6. Qxb5 Ng6 7. h3 Nh4 8. Qe5+ Be7 9. d4 d5 10. cxd5 O-O 11. Qh2 Bf5 12. Bh6 gxh6 13. O-O-O Ba3 14. e3 Re8 15. Bc4 Qe7 16. Rdg1 Bxb2+ 17. Kxb2 Qa3+ 18. Kxa3 Rab8 19. Ba6 Nd7 20. Ka4 Nf6 21. d6 Rb2 22. dxc7 Rxf2 23. Ka3 Rxe3 24. Qd6 Rxc3+ 25. Kb4 Rxc7 26. Qxf6 Rc1 27. Rxc1 Rb2+ 28. Ka3 Rf2 29. Qxh4 Rd2 30. Qg3+ Kh8 31. Rhe1 Bg4 32. hxg4 h5 33. Rc8+ Kg7 34. gxh5+ Kh6 35. Qe3+ Kxh5 36. Qxd2 Kg4 37. Rg8+ Kh5 38. Qg5# 1-0
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "20"]
+[White "LightGBM_Craft"]
+[Black "NNUE-MLP 残差版"]
+[Result "1/2-1/2"]
+[Opening "英国式开局 (English)"]
+[Termination "threefold_repetition"]
+
+1. c4 e5 2. Nc3 Nf6 3. Nf3 Nc6 4. e3 Ng4 5. Nxe5 Nxf2 6. Kxf2 Qh4+ 7. Kg1 Nxe5 8. d4 d5 9. Qa4+ b5 10. Qxb5+ Nd7 11. Nxd5 Bb7 12. Nxc7+ Kd8 13. Qxb7 Ba3 14. Be2 Qe1+ 15. Bf1 Ne5 16. h4 Nf3+ 17. Qxf3 Kxc7 18. Qxf7+ Kc6 19. Bd2 Qxa1 20. d5+ Kb6 21. bxa3 Rhf8 22. c5+ Kxc5 23. Bb4+ Kb6 24. Ba5+ Kxa5 25. Qc7+ Ka4 26. Qd7+ Kxa3 27. Qd6+ Kb2 28. Qe5+ Kb1 29. Bd3+ Kxa2+ 30. Bb1+ Qxb1+ 31. Kh2 Qd3 32. Qxg7 Rf2 33. Qh6 Re8 34. h5 Kb2 35. d6 Rg8 36. d7 Rfxg2+ 37. Kh3 R8g3+ 38. Kh4 Rg4+ 39. Kh3 R4g3+ 40. Kh4 Rg4+ 41. Kh3 1/2-1/2
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "21"]
+[White "NNUE-MLP 残差版"]
+[Black "LightGBM_Craft"]
+[Result "1/2-1/2"]
+[Opening "苏格兰开局 (Scotch)"]
+[Termination "threefold_repetition"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Bb4+ 5. Nc3 Nf6 6. Nb5 Bxc3+ 7. bxc3 O-O 8. Bc4 Nxe4 9. Bxf7+ Rxf7 10. Qd5 Nd4 11. cxd4 Nxf2 12. Rf1 Qe7+ 13. Kd2 Qb4+ 14. c3 d6 15. Rb1 Qxc3+ 16. Nxc3 Be6 17. Qb5 Rd8 18. h3 Bxa2 19. Nxa2 Ne4+ 20. Kc2 Rxf1 21. Qb3+ Kh8 22. d5 Rf2+ 23. Bd2 Nc3 24. Kxc3 Re8 25. Nb4 Kg8 26. Kc4 b5+ 27. Kxb5 Kf8 28. Qc3 Rb8+ 29. Kc6 Re8 30. Kd7 Re7+ 31. Kc8 Re8+ 32. Kd7 Re7+ 33. Kc8 Re8+ 1/2-1/2
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "22"]
+[White "LightGBM_Craft"]
+[Black "NNUE-MLP 残差版"]
+[Result "0-1"]
+[Opening "苏格兰开局 (Scotch)"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Bb4+ 5. Nd2 Nxd4 6. Qh5 Ne6 7. Rb1 Ne7 8. c3 Bd6 9. e5 Bc5 10. Nc4 Bxf2+ 11. Kxf2 d5 12. exd6 cxd6 13. Qb5+ Kf8 14. Kg1 Ng6 15. Bh6 gxh6 16. h4 Nef4 17. Qa4 b5 18. Qxb5 Qc7 19. Ne3 Be6 20. Qa4 d5 21. Ba6 Qb6 22. Qa3+ Kg7 23. Rh3 Bxh3 24. gxh3 Qxe3+ 25. Kh1 Qxh3+ 26. Kg1 Qg2# 0-1
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "23"]
+[White "NNUE-MLP 残差版"]
+[Black "LightGBM_Craft"]
+[Result "1-0"]
+[Opening "斯堪的纳维亚防御 (Scand)"]
+[Termination "checkmate"]
+
+1. e4 d5 2. exd5 Qxd5 3. Nc3 Qa5 4. d4 Nf6 5. Bb5+ Nc6 6. Bxc6+ bxc6 7. Qe2 e5 8. f3 Bb4 9. Bd2 Bxc3 10. bxc3 O-O 11. O-O-O Qxa2 12. Be1 Be6 13. dxe5 Qa1+ 14. Kd2 Rad8+ 15. Ke3 Rd3+ 16. Qxd3 Nd5+ 17. Kd4 c5+ 18. Kxc5 Qa5+ 19. Kd4 c5+ 20. Ke4 Qa4+ 21. c4 Bf5+ 22. Kxf5 Qd7+ 23. e6 Qxe6+ 24. Kg5 f6+ 25. Kh5 Nf4+ 26. Kh4 Qe5 27. Nh3 Qh5+ 28. Kg3 Nxh3 29. Rf1 Rd8 30. Qxd8+ Kf7 31. gxh3 Qg5+ 32. Kf2 Qh4+ 33. Kg1 Qxh3 34. Rd5 Qxh2+ 35. Kxh2 a6 36. Rxc5 Ke6 37. Qe8+ Kd6 38. Rc6# 1-0
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "24"]
+[White "LightGBM_Craft"]
+[Black "NNUE-MLP 残差版"]
+[Result "0-1"]
+[Opening "斯堪的纳维亚防御 (Scand)"]
+[Termination "checkmate"]
+
+1. e4 d5 2. exd5 Qxd5 3. Nc3 Qa5 4. Bb5+ c6 5. Nd5 cxb5 6. Rb1 Nh6 7. Qh5 Nc6 8. Nf3 g5 9. Kd1 Bg7 10. Re1 Rb8 11. d4 Bg4 12. Rxe7+ Nxe7 13. Nxe7 Bxh5 14. Bxg5 Bxf3+ 15. gxf3 Nf5 16. Nxf5 Bxd4 17. Ne7 Bxf2 18. Ke2 Bc5 19. Nd5 Rc8 20. Re1 Rd8 21. Nf6+ Kf8 22. Bh6+ Ke7 23. Nd5+ Rxd5 24. Bf8+ Rxf8 25. Kf1+ Kf6 26. Re8 Rxe8 27. h3 Qxa2 28. Kg2 Qxb2 29. Kg3 Qxc2 30. Kh4 Re1 31. Kg4 Rdd1 32. Kh5 Be3 33. Kh4 Kg6 34. Kg4 b6 35. Kh4 Qf5 36. Kg3 Bg1 37. Kg2 Qf4 38. Kh1 Qxf3# 0-1
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "25"]
+[White "NNUE-MLP 残差版"]
+[Black "LightGBM_Craft"]
+[Result "1/2-1/2"]
+[Opening "皮尔茨防御 (Pirc)"]
+[Termination "threefold_repetition"]
+
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Bb5+ c6 5. Ba4 Bg7 6. Qe2 O-O 7. Bh6 Bxh6 8. e5 Re8 9. f3 Bh3 10. gxh3 dxe5 11. dxe5 Nbd7 12. Rd1 Rb8 13. exf6 Qa5 14. Rxd7 g5 15. Qf1 exf6+ 16. Ne2 c5 17. Qf2 Rxe2+ 18. Qxe2 Kh8 19. Qf1 Re8+ 20. Qe2 Rg8 21. Qf1 g4 22. Rxb7 Bd2+ 23. Kxd2 Qd8+ 24. Kc1 Qd4 25. Rb6 axb6 26. Rg1 Qe3+ 27. Kb1 g3 28. Rxg3 Qe1+ 29. Qxe1 Rb8 30. Qh1 b5 31. Nxb5 Re8 32. Rg4 Re1+ 33. Qxe1 h6 34. Qh1 h5 35. Rc4 Kg7 36. Bb3 h4 37. Rg4+ Kf8 38. Rg2 c4 39. Bxc4 Ke8 40. Bd3 Kd7 41. Re2 f5 42. Bxf5+ Kc6 43. Re5 Kb7 44. Re8 Kc6 45. Qg2 Kxb5 46. Bh7 Kc4 47. Bg8 Kd4 48. Re2 Kc4 49. Qf1 Kd5 50. Re4 Kd6 51. b4 Kd7 52. Re2 Kd8 53. Re5 Kd7 54. Re2 Kd8 55. Re5 Kd7 1/2-1/2
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "26"]
+[White "LightGBM_Craft"]
+[Black "NNUE-MLP 残差版"]
+[Result "1-0"]
+[Opening "皮尔茨防御 (Pirc)"]
+[Termination "checkmate"]
+
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Bb5+ c6 5. Bh6 Bxh6 6. Bf1 Bg7 7. e5 dxe5 8. Nf3 e4 9. Ne5 g5 10. Na4 Qa5+ 11. c3 Rf8 12. Nc4 Qa6 13. Nc5 Qb5 14. Nd6+ exd6 15. Bxb5 cxb5 16. Qe2 dxc5 17. Qxb5+ Nc6 18. O-O-O b6 19. Kb1 Ng4 20. Rhe1 Bf5 21. Rc1 e3+ 22. Ka1 Bf6 23. d5 Nxf2 24. Rxe3+ Kd8 25. Rg3 Nd4 26. Qa4 Re8 27. Rg1 Bg4 28. Kb1 Ke7 29. Re1+ Kd8 30. Qxe8+ Kc7 31. Qxf7+ Kc8 32. cxd4 Bf5+ 33. Kc1 Kb8 34. Re8+ Bd8 35. Rxd8+ Bc8 36. Qxf2 g4 37. Rxg4 b5 38. Rgg8 cxd4 39. Rxc8+ Kb7 40. Rxa8 Kb6 41. Rxa7 Kxa7 42. Qxd4+ Ka6 43. Rh8 h5 44. Rxh5 Ka5 45. Rh8 Ka6 46. Rg8 b4 47. Qxb4 Ka7 48. Rh8 Ka6 49. Ra8# 1-0
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "27"]
+[White "NNUE-MLP 残差版"]
+[Black "LightGBM_Craft"]
+[Result "0-1"]
+[Opening "维也纳开局 (Vienna)"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nc3 Nf6 3. Nf3 Nc6 4. Nxe5 Nxe5 5. d4 Ng6 6. Na4 Bb4+ 7. c3 Nh4 8. cxb4 O-O 9. Bh6 gxh6 10. Be2 Nxe4 11. Qc2 Nxg2+ 12. Kf1 Ne3+ 13. fxe3 Qf6+ 14. Kg2 Qf2+ 15. Kh3 d6+ 16. Bg4 Ng5# 0-1
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "28"]
+[White "LightGBM_Craft"]
+[Black "NNUE-MLP 残差版"]
+[Result "0-1"]
+[Opening "维也纳开局 (Vienna)"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nc3 Nf6 3. Nf3 Nc6 4. d4 exd4 5. Nxd4 Nxe4 6. Nxe4 Bb4+ 7. c3 Nxd4 8. Qxd4 d5 9. cxb4 Qh4 10. Bb5+ c6 11. Bh6 Bg4 12. Qe5+ Be6 13. O-O Rc8 14. Nf6+ Qxf6 15. Qxf6 gxf6 16. Bd3 Bg4 17. Rfe1+ Kd7 18. b5 Rhg8 19. Bxh7 Bf3 20. Rac1 Rxg2+ 21. Kf1 Rxh2 22. Bf5+ Kd8 23. Re8+ Kxe8 24. Re1+ Kd8 25. Re8+ Kxe8 26. Ke1 Ra8 27. bxc6 bxc6 28. Bc2 Kd7 29. Bf5+ Kd6 30. Bf4+ Kc5 31. Bxh2 Rg8 32. Bh7 Rg4 33. b4+ Kxb4 34. Bb8 Kc3 35. Kf1 Rg2 36. Bf4 d4 37. Bd6 Rg4 38. Bc5 Rf4 39. Ke1 d3 40. Kf1 d2 41. Kg1 d1=Q+ 42. Kh2 Qh1+ 43. Kg3 Rg4# 0-1
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "29"]
+[White "NNUE-MLP 残差版"]
+[Black "LightGBM_Craft"]
+[Result "1-0"]
+[Opening "伦敦体系 (London)"]
+[Termination "checkmate"]
+
+1. d4 d5 2. Bf4 Nf6 3. e3 c5 4. dxc5 Nc6 5. Ne2 Qa5+ 6. Nd2 Nd4 7. exd4 Ne4 8. Rc1 Bg4 9. f3 Nxd2 10. Bxd2 Qxa2 11. fxg4 Rb8 12. g3 e6 13. Bh3 Bxc5 14. dxc5 Qxb2 15. Ra1 Kf8 16. Rxa7 Rg8 17. O-O f6 18. g5 h6 19. Bxe6 Rh8 20. Nf4 Qd4+ 21. Rf2 fxg5 22. Ng6+ Ke8 23. Qh5 Rh7 24. Kg2 Kd8 25. Bxg5+ Kc7 26. Rf7+ Kc6 27. Rxg7 Rxg7 28. Ne7+ Rxe7 29. Bxe7 Rh8 30. Ra3 Rh7 31. Qe8+ Kc7 32. Qc8# 1-0
+
+[Event "SilverFish Alpha-Beta (depth=2)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "30"]
+[White "LightGBM_Craft"]
+[Black "NNUE-MLP 残差版"]
+[Result "1/2-1/2"]
+[Opening "伦敦体系 (London)"]
+[Termination "threefold_repetition"]
+
+1. d4 d5 2. Bf4 Nf6 3. e3 c5 4. dxc5 Nc6 5. Nf3 h5 6. Nc3 Ne4 7. Nxe4 Qa5+ 8. Qd2 Qxd2+ 9. Nexd2 e5 10. Nxe5 Bg4 11. Nxg4 Bxc5 12. Nf6+ gxf6 13. Bb5 Ba3 14. Bxc6+ bxc6 15. bxa3 h4 16. Bh6 a6 17. Nf1 Rc8 18. Nd2 a5 19. a4 h3 20. g4 f5 21. gxf5 Rh7 22. f6 Kd7 23. Bf8 Rxf8 24. O-O-O Rb8 25. Nc4 Kc7 26. Ne5 Kd6 27. Nxf7+ Kd7 28. Ne5+ Kd6 29. Nc4+ Kc7 30. f7 Rf8 31. Rhf1 Rfxf7 32. Nd2 Rxf2 33. Rxf2 Kd7 34. Rf3 Kc7 35. Rxh3 Rxh3 36. Rf1 Kd8 37. Rf8+ Kd7 38. Rf7+ Kd8 39. Rf8+ Kd7 40. Rf7+ Kd8 1/2-1/2
+
