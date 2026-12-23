@@ -77,8 +77,8 @@ Gemini 4 Neon High
 
 ```powershell
 # 1. 克隆仓库并创建虚拟环境
-git clone https://github.com/hongliu114/SilverFish.git
-cd SilverFish
+git clone https://github.com/hongliu114/CHD-SilverFish.git
+cd CHD-SilverFish
 python -m venv .venv
 
 # 2. 安装依赖（NVIDIA GPU 推荐安装 CUDA 版 PyTorch；无 GPU 亦可 CPU 运行）
